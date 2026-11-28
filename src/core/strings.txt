@@ -681,3 +681,8 @@ DemoSynergy|Series of videos "How we build"|Серия роликов «Как �
 MaxChips|Tasks per day cell|Задач в ячейке дня
 AutoLabel|Auto|Авто
 KeepFilter|Remember the filter between starts|Запоминать фильтр между запусками
+ShortcutStartCreated|Added to the Start menu|Добавлено в меню Пуск
+ShortcutExists|Created|Создан
+ShortcutStale|Points to an old location|Указывает на старое место
+ShortcutUpdate|Update|Обновить
+ShortcutStartHint|Zenithar appears in the Start menu app list. Pin it from there to get a tile.|Zenithar появится в списке приложений меню Пуск. Оттуда его можно закрепить плиткой.

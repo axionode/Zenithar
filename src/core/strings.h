@@ -682,4 +682,9 @@
     X(DemoSynergy, L"Series of videos \"How we build\"", L"Серия роликов «Как мы строим»") \
     X(MaxChips, L"Tasks per day cell", L"Задач в ячейке дня") \
     X(AutoLabel, L"Auto", L"Авто") \
-    X(KeepFilter, L"Remember the filter between starts", L"Запоминать фильтр между запусками")
+    X(KeepFilter, L"Remember the filter between starts", L"Запоминать фильтр между запусками") \
+    X(ShortcutStartCreated, L"Added to the Start menu", L"Добавлено в меню Пуск") \
+    X(ShortcutExists, L"Created", L"Создан") \
+    X(ShortcutStale, L"Points to an old location", L"Указывает на старое место") \
+    X(ShortcutUpdate, L"Update", L"Обновить") \
+    X(ShortcutStartHint, L"Zenithar appears in the Start menu app list. Pin it from there to get a tile.", L"Zenithar появится в списке приложений меню Пуск. Оттуда его можно закрепить плиткой.")

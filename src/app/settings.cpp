@@ -470,13 +470,28 @@ void secData(Ctl& s) {
             a.showToast(ok ? tr(S::IntegrityOk) : tr(S::IntegrityBad), false, !ok);
         }
     }
+    // shortcuts: one row each, always visible; the state is re-read every few seconds
     {
-        Rect r = row(s, tr(S::ShortcutDesktop));
-        float w1 = buttonWidth(c, tr(S::ShortcutDesktop), Icon::Monitor);
-        if (button(c, makeId("set-sc1"), {r.x, r.y, w1, 36}, tr(S::ShortcutDesktop), Btn::Secondary, Icon::Monitor)) a.createShortcut(true);
-        if (r.w > w1 + 200 && button(c, makeId("set-sc2"), {r.x + w1 + 8, r.y, buttonWidth(c, tr(S::ShortcutStart), Icon::Grid), 36}, tr(S::ShortcutStart),
-                                     Btn::Secondary, Icon::Grid))
-            a.createShortcut(false);
+        static int state[2] = {0, 0};
+        static double checkedAt = -10;
+        if (c.time - checkedAt > 3) { state[0] = a.shortcutState(true); state[1] = a.shortcutState(false); checkedAt = c.time; }
+        for (int k = 0; k < 2; ++k) {
+            bool desktop = k == 0;
+            Rect r = desktop ? row(s, tr(S::ShortcutDesktop)) : row(s, tr(S::ShortcutStart), 36, tr(S::ShortcutStartHint));
+            int st = state[k];
+            std::wstring label = st ? tr(S::ShortcutUpdate) : tr(S::Create);
+            Icon ic = desktop ? Icon::Monitor : Icon::Grid;
+            float bw = buttonWidth(c, label, ic);
+            if (button(c, makeId((int64_t)k, makeId("set-sc")), {r.x, r.y, bw, 36}, label, st == 2 ? Btn::Primary : Btn::Secondary, ic)) {
+                a.createShortcut(desktop);
+                checkedAt = -10;
+            }
+            if (st) {
+                Color col = st == 1 ? green : yellow;
+                g.icon(st == 1 ? Icon::Check : Icon::Info, {r.x + bw + 14, r.cy() - 8, 16, 16}, col, 1.8f);
+                g.text(st == 1 ? tr(S::ShortcutExists) : tr(S::ShortcutStale), {r.x + bw + 38, r.y, r.w - bw - 38, 36}, Font::Small, col);
+            }
+        }
     }
     if (a.st.settingInt("demo.present", 0)) {
         Rect r = row(s, tr(S::DemoRemove));

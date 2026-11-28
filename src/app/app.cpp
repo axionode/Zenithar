@@ -785,13 +785,41 @@ void App::importData() {
     showDialog(makeImportDialog(*this, path, m.value));
 }
 
-void App::createShortcut(bool desktop) {
+std::wstring App::shortcutPath(bool desktop) const {
+    // Desktop, or the user's Start menu Programs folder (no admin rights needed)
     PWSTR folder = nullptr;
-    if (FAILED(SHGetKnownFolderPath(desktop ? FOLDERID_Desktop : FOLDERID_Programs, 0, nullptr, &folder))) return;
+    if (FAILED(SHGetKnownFolderPath(desktop ? FOLDERID_Desktop : FOLDERID_Programs, 0, nullptr, &folder))) return {};
     std::wstring lnk = std::wstring(folder) + L"\\Zenithar.lnk";
     CoTaskMemFree(folder);
+    return lnk;
+}
+
+int App::shortcutState(bool desktop) const {
+    std::wstring lnk = shortcutPath(desktop);
+    if (lnk.empty() || !fileExists(lnk)) return 0;
+    int state = 1;
     IShellLinkW* sl = nullptr;
-    if (FAILED(CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_IShellLinkW, reinterpret_cast<void**>(&sl)))) return;
+    if (FAILED(CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_IShellLinkW, reinterpret_cast<void**>(&sl)))) return state;
+    IPersistFile* pf = nullptr;
+    if (SUCCEEDED(sl->QueryInterface(IID_IPersistFile, reinterpret_cast<void**>(&pf)))) {
+        if (SUCCEEDED(pf->Load(lnk.c_str(), STGM_READ))) {
+            wchar_t target[MAX_PATH] = {};
+            if (SUCCEEDED(sl->GetPath(target, MAX_PATH, nullptr, SLGP_RAWPATH)) && lstrcmpiW(target, exePath().c_str()) != 0) state = 2;
+        }
+        pf->Release();
+    }
+    sl->Release();
+    return state;
+}
+
+void App::createShortcut(bool desktop) {
+    std::wstring lnk = shortcutPath(desktop);
+    if (lnk.empty()) { showToast(errorText(Ec::Io), false, true); return; }
+    IShellLinkW* sl = nullptr;
+    if (FAILED(CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER, IID_IShellLinkW, reinterpret_cast<void**>(&sl)))) {
+        showToast(errorText(Ec::Io), false, true);
+        return;
+    }
     std::wstring exe = exePath();
     sl->SetPath(exe.c_str());
     sl->SetWorkingDirectory(exeDirectory().c_str());
@@ -804,7 +832,10 @@ void App::createShortcut(bool desktop) {
         pf->Release();
     }
     sl->Release();
-    showToast(ok ? tr(S::ShortcutCreated) : errorText(Ec::Io), false, !ok);
+    // the Start menu picks the new entry up right away; nudge Explorer for the desktop icon
+    if (ok) SHChangeNotify(SHCNE_CREATE, SHCNF_PATHW | SHCNF_FLUSHNOWAIT, lnk.c_str(), nullptr);
+    if (!ok) showToast(errorText(Ec::Io), false, true);
+    else showToast(desktop ? tr(S::ShortcutCreated) : tr(S::ShortcutStartCreated));
 }
 
 // ADR-0015: only local folders, never URLs.

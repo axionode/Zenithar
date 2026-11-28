@@ -221,7 +221,9 @@ public:
     void lock();
     void exportAll();
     void importData();
-    void createShortcut(bool desktop);
+    void createShortcut(bool desktop);          // desktop or Start menu (user Programs folder)
+    std::wstring shortcutPath(bool desktop) const;
+    int shortcutState(bool desktop) const;      // 0 none, 1 points to this exe, 2 points elsewhere
     void openFolder(const std::wstring& dir);
     void showInFolder(const std::wstring& file);
     std::wstring pickSave(const std::wstring& defName, const wchar_t* filterName, const wchar_t* ext);
