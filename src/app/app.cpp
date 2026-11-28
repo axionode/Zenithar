@@ -421,7 +421,6 @@ void App::frame() {
         float sw = (prefs.compactMenu || W < 1000) ? sidebarCompactW : sidebarW;
         drawSidebar({0, body.y, sw, body.h});
         Rect page{sw, body.y, W - sw, body.h};
-        gfx.fill({sw, body.y, 1, body.h}, hairline);
         drawPage(page);
         drawOverlays();
     } else if (screen == Screen::Unlock) {
@@ -544,7 +543,13 @@ void App::drawTitleBar(const Rect& r) {
 }
 
 void App::drawSidebar(const Rect& r) {
-    gfx.fill(r, night1);
+    // panel with a border on top and right and a rounded top-right corner (radiusM, like cards);
+    // the rounded rect overhangs left and bottom, the clip keeps only the top-right corner rounded
+    Rect shape{r.x - radiusM, r.y, r.w + radiusM, r.h + radiusM};
+    gfx.pushClip(r);
+    gfx.fillRound(shape, radiusM, night1);
+    gfx.strokeRound(shape, radiusM, hairline);
+    gfx.popClip();
     bool compact = r.w < 100;
     struct Item { Page page; Icon icon; S label; int* visible; };
     Item items[] = {
