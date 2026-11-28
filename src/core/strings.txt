@@ -1,0 +1,680 @@
+# id | English | Russian. Both translations are mandatory (ADR-0018). Run tools/gen_strings.py after editing.
+AppName|Zenithar|Zenithar
+Ok|OK|OK
+Cancel|Cancel|Отмена
+Save|Save|Сохранить
+Delete|Delete|Удалить
+Edit|Edit|Изменить
+Add|Add|Добавить
+Close|Close|Закрыть
+Back|Back|Назад
+Create|Create|Создать
+Continue|Continue|Продолжить
+Search|Search|Поиск
+Today|Today|Сегодня
+Tomorrow|Tomorrow|Завтра
+Yesterday|Yesterday|Вчера
+Undo|Undo|Отменить
+Archive|Archive|В архив
+Unarchive|Restore from archive|Вернуть из архива
+Archived|Archived|В архиве
+Restore|Restore|Восстановить
+Name|Name|Название
+Color|Color|Цвет
+IconLabel|Icon|Иконка
+Description|Description|Описание
+Open|Open|Открыть
+Done|Done|Готово
+Yes|Yes|Да
+No|No|Нет
+None|None|Нет
+All|All|Все
+Clear|Clear|Очистить
+Settings|Settings|Настройки
+More|More|Ещё
+Show|Show|Показать
+Hide|Hide|Скрыть
+Rename|Rename|Переименовать
+Duplicate|Duplicate|Копия
+CopyLabel|Copy|Копировать
+Export|Export|Экспорт
+Import|Import|Импорт
+Untitled|Untitled|Без названия
+Saved|Saved|Сохранено
+MovedToTrash|Moved to trash|Перемещено в корзину
+RestoredMsg|Restored|Восстановлено
+CopyLink|Copy link|Копировать ссылку
+Copied|Copied|Скопировано
+Unknown|Unknown|Неизвестно
+NavCalendar|Calendar|Календарь
+NavTasks|Tasks|Задачи
+NavNotes|Notes|Заметки
+NavProjects|Projects|Проекты
+NavPlanning|Planning|Планирование
+NavPeople|People|Люди
+NavJournal|Journal|Журнал
+NavSettings|Settings|Настройки
+NavTrash|Trash|Корзина
+ViewMonth|Month|Месяц
+ViewWeek|Week|Неделя
+ViewDay|Day|День
+WeekShort|W|Нед.
+NoTasksDay|No tasks|Задач нет
+NoTasks|No tasks|Задач нет
+PanelMonthAhead|Month ahead|Месяц вперёд
+PanelFocus|Focus|Фокус
+PanelDayNotes|Day notes|Заметки дня
+PanelNoDate|No date|Без даты
+GroupOverdue|Overdue|Просрочено
+GroupThisWeek|This week|Эта неделя
+GroupNextWeek|Next week|Следующая неделя
+FocusImportance|Importance|Важность
+FocusDue|Due|Срок
+FocusEffort|Effort|Сложность
+ReasonOverdue|overdue|просрочено
+DayShort|d|дн.
+ReasonToday|today|сегодня
+ReasonTomorrow|tomorrow|завтра
+ReasonIn|in|через
+ReasonHard|hard|сложная
+PanelHide|Hide panel|Скрыть панель
+PanelMove|Move to the other side|Переставить на другую сторону
+PanelWidget|Widget|Виджет
+IgnoreFilter|Ignore the filter|Не учитывать фильтр
+Grouping|Grouping|Группировка
+ByWeek|By week|По неделям
+ByProject|By project|По проектам
+ByPerson|By person|По людям
+ByDay|By day|По дням
+ByStatus|By status|По статусу
+ByDue|By due date|По сроку
+NoGrouping|No grouping|Без группировки
+FProjects|Projects|Проекты
+FConnections|Links|Связки
+FPeople|People|Люди
+FStatus|Status|Статус
+FImportance|Importance|Важность
+FEffort|Effort|Сложность
+FTags|Tags|Теги
+ScopeAll|All|Все
+ScopeWork|Work|Работа
+ScopePersonal|Personal|Личное
+FReset|Reset|Сброс
+ViewLabel|View|Вид
+SaveView|Save as view|Сохранить как вид
+DeleteView|Delete view|Удалить вид
+ViewNamePh|View name|Название вида
+AllTasksView|Everything|Всё
+NoProject|No project|Без проекта
+AnyRole|Any role|Любая роль
+MatchAll|Match all|Все сразу
+MatchAny|Match any|Любой
+LinkedWith|Linked with|Связан с
+ShowTogether|show together|показать вместе
+FilterSearchPh|Search in tasks|Поиск по задачам
+MilestonesOnly|Milestones only|Только вехи
+StTodo|Planned|Запланировано
+StActive|In progress|В работе
+StWaiting|Waiting|Ожидает
+StReview|In review|На согласовании
+StDone|Done|Завершено
+StCancelled|Cancelled|Отменено
+CatTodo|To do|К выполнению
+CatActive|Active|В работе
+CatWaiting|Waiting|Ожидание
+CatReview|Review|Согласование
+CatDone|Done|Выполнено
+CatCancelled|Cancelled|Отмена
+Imp0|No importance|Без важности
+Imp1|Low|Низкая
+Imp2|Normal|Обычная
+Imp3|High|Высокая
+Imp4|Critical|Критичная
+TagCritical|Critical|Критично
+TagImportant|Important|Важно
+TagNotUrgent|Not urgent|Не срочно
+Eff0|Not set|Не указана
+Eff1|Easy|Лёгкая
+Eff2|Medium|Средняя
+Eff3|Hard|Сложная
+Eff4|Very hard|Очень сложная
+RoleResponsible|Responsible|Ответственный
+RoleExecutor|Executor|Исполнитель
+RoleExecutors|Executors|Исполнители
+RoleApprover|Approver|Согласует
+RoleObserver|Observer|Наблюдает
+RoleObservers|Observers|Наблюдают
+AssignmentPh|What should they do|Что должен сделать
+RespShort|resp.|отв.
+TaskNew|New task|Новая задача
+TaskTitlePh|What needs to be done|Что нужно сделать
+QuickAddPh|Task #project @person tomorrow ! +tag|Задача #проект @человек завтра ! +тег
+QuickAddHint|Enter create · Ctrl+Enter create and open · Shift+Enter one more|Enter создать · Ctrl+Enter создать и открыть · Shift+Enter ещё одну
+DescriptionPh|Add a description|Добавьте описание
+Checklist|Checklist|Чек-лист
+ChecklistAddPh|Add an item|Добавить пункт
+Notes|Notes|Заметки
+Participants|Participants|Участники
+Approval|Approval|Согласование
+Approve|Approve|Одобрить
+ReturnForWork|Return for work|Вернуть на доработку
+ApprovedBy|Approved by|Одобрил
+ReturnedBy|Returned by|Вернул
+CommentPh|Comment|Комментарий
+CommentRequired|A comment is required|Нужен комментарий
+Who|Who|Кто
+DoneBy|Done by|Выполнил
+History|History|История
+ShowAll|Show all|Показать всё
+Milestone|Milestone|Веха
+Repeat|Repeat|Повтор
+NoRepeat|Does not repeat|Не повторяется
+WaitingFor|Waiting for|Чего ждём
+StartDate|Start|Начало
+DueDate|Due|Срок
+TimeLabel|Time|Время
+NoDate|No date|Без даты
+Project|Project|Проект
+Tags|Tags|Теги
+AddTag|Add tag|Добавить тег
+AddPerson|Add person|Добавить человека
+PlanLink|Plan item|Пункт плана
+MoveToProject|Move to project|Перенести в проект
+MakeMilestone|Make a milestone|Сделать вехой
+UnmakeMilestone|Not a milestone|Не веха
+ToPlanItem|Turn into a plan item|Превратить в пункт плана
+ToTrash|Move to trash|В корзину
+CreatedLabel|Created|Создано
+UpdatedLabel|Updated|Изменено
+ChecklistIncomplete|Checklist not finished|Чек-лист не закрыт
+OnlyThis|Only this one|Только эта
+ThisAndNext|This and following|Эта и следующие
+OverdueLabel|Overdue|Просрочено
+Reschedule|Reschedule|Перенести
+NextMonday|Next Monday|Следующий понедельник
+InAWeek|In a week|Через неделю
+PickDate|Pick a date|Выбрать дату
+SetStatus|Status|Статус
+AddNote|Note|Заметка
+NoResponsible|No responsible|Без ответственного
+ClearDate|Remove date|Убрать дату
+FreqDay|Every day|Каждый день
+FreqWeek|Every week|Каждую неделю
+FreqMonth|Every month|Каждый месяц
+FreqYear|Every year|Каждый год
+FreqWeekdays|Every weekday|По будням
+RepeatEvery|Every|Каждые
+RepeatUntil|Until|До
+RepeatCount|Times|Раз
+LastDayOfMonth|Last day of month|Последний день месяца
+RepeatFuture|Planned repeat|Будущий повтор
+NoteNew|New note|Новая заметка
+NoteTitlePh|Title|Заголовок
+NoteBodyPh|Write here. # heading, - list, [ ] checkbox, **bold**|Пишите здесь. # заголовок, - список, [ ] флажок, **жирный**
+Sticker|Sticker|Стикер
+Pin|Pin|Закрепить
+Unpin|Unpin|Открепить
+Size|Size|Размер
+BindTask|Task|Задача
+BindDate|Date|Дата
+BindProject|Project|Проект
+TypeLabel|Type|Тип
+TypeSticker|Stickers|Стикеры
+TypeTask|For tasks|К задачам
+TypeProject|For projects|К проектам
+TypeDay|For days|К дням
+SortLabel|Sort|Сортировка
+SortManual|Manual|Вручную
+SortUpdated|Updated|По изменению
+SortCreated|Created|По созданию
+SortDate|Date|По дате
+GridView|Grid|Сетка
+ListView|List|Список
+EditedShort|edited|изм.
+ColorProject|Project color|Цвет проекта
+NoColor|No color|Без цвета
+EmptyNotesTitle|Your notes will appear here|Здесь будут ваши заметки
+EmptyNotesHint|A note can belong to a task, a day, a project or stand alone as a sticker.|Заметка может быть к задаче, дню, проекту или просто стикером.
+ExportMd|Export to Markdown|Экспорт в Markdown
+OnlyProjectNotes|Only project notes|Только заметки проекта
+AlsoForDay|Also for a day|Ещё и на день
+ProjectNew|New project|Новый проект
+ProjectNamePh|Project name|Название проекта
+KeyLabel|Code|Код
+PersonalProject|Personal project|Личный проект
+PersonalShort|Personal|Личное
+Owner|Responsible|Ответственный
+TargetDate|Target date|Целевая дата
+PStatusActive|Active|Активный
+PStatusPaused|Paused|На паузе
+PStatusCompleted|Completed|Завершён
+PStatusArchived|Archived|В архиве
+TabOverview|Overview|Обзор
+TabTasks|Tasks|Задачи
+TabPlan|Plan|План
+TabNotes|Notes|Заметки
+TabJournal|Journal|Журнал
+TabMembers|Members|Участники
+Progress|Progress|Прогресс
+NextDue|Next due|Ближайший срок
+NextTasks|Next tasks|Ближайшие задачи
+RecentEvents|Recent events|Последние события
+KeyDates|Key dates|Ключевые даты
+OpenShort|open|открыто
+OverdueShort|overdue|просрочено
+LinkProject|Link with a project|Связать с проектом
+EmptyProjectsTitle|Create your first project|Создайте первый проект
+EmptyProjectsHint|A project groups tasks, notes, people and a strategic plan.|Проект объединяет задачи, заметки, людей и стратегический план.
+NoMembers|No members yet|Участников пока нет
+TaskOne|task|задача
+TaskFew|tasks|задачи
+TaskMany|tasks|задач
+NoteOne|note|заметка
+NoteFew|notes|заметки
+NoteMany|notes|заметок
+DayOne|day|день
+DayFew|days|дня
+DayMany|days|дней
+ProjectOne|project|проект
+ProjectFew|projects|проекта
+ProjectMany|projects|проектов
+EventOne|event|событие
+EventFew|events|события
+EventMany|events|событий
+PlanNew|New item|Новый пункт
+PlanItemPh|Goal, idea or step|Цель, идея или шаг
+PlanToTask|To task|В задачу
+HorNone|No horizon|Без срока
+HorMonth|Month|Месяц
+HorQuarter|Quarter|Квартал
+HorYear|Year|Год
+HorSomeday|Someday|Когда-нибудь
+PlIdea|Idea|Идея
+PlPlanned|Planned|Запланировано
+PlInWork|In progress|В работе
+PlDone|Done|Сделано
+PlDropped|Dropped|Отказались
+SynergiesFromLinks|Synergies from links|Синергии из связок
+Synergies|Synergies|Синергии
+PlanEmpty|Write down goals and ideas even before there are tasks.|Записывайте цели и идеи, даже когда задач ещё нет.
+HorizonLabel|Horizon|Горизонт
+TabPlans|Plans|Планы
+TabLinks|Links|Связки
+TabMap|Links map|Карта связей
+LinkNew|New link|Новая связка
+LinkNamePh|For example, Media + business|Например, Медиа + бизнес
+LinkDescPh|How they help each other and what we get if both work|Как они помогают друг другу и что получим, если сработают оба
+LinkNeedsTwo|A link needs at least two projects|В связке минимум два проекта
+Relayout|Re-layout|Разложить заново
+ShowUnlinked|Projects without links|Проекты без связок
+MapHint|Drag projects to arrange. Alt+drag from one project to another links them. Ctrl+wheel zooms.|Перетаскивайте проекты. Alt+перетаскивание от проекта к проекту создаёт связку. Ctrl+колесо меняет масштаб.
+EmptyLinksTitle|No links yet|Связок пока нет
+EmptyLinksHint|Link projects that should help each other: a blog and a business, a brand and a product.|Свяжите проекты, которые должны помогать друг другу: блог и бизнес, бренд и продукт.
+LinkLabel|Link|Связка
+PersonNew|New person|Новый человек
+PersonNamePh|Name|Имя
+TitleLabel|Role or position|Роль или должность
+TitlePh|For example, foreman|Например, прораб
+Contacts|Contacts|Контакты
+ContactsPh|Phone, email, messenger|Телефон, почта, мессенджер
+NoteLabel|Note|Заметка
+Me|Me|Я
+EmptyPeopleTitle|Add the people you work with|Добавьте людей, с которыми работаете
+EmptyPeopleHint|They can be assigned to tasks. They never use the app themselves.|Их можно назначать на задачи. Сами они в приложение не заходят.
+MentionedIn|Mentioned in notes|Упоминается в заметках
+CannotDeletePerson|This person takes part in tasks. Archive instead.|Человек участвует в задачах. Можно только в архив.
+JournalEmpty|Nothing has happened yet|Пока ничего не происходило
+PeriodLabel|Period|Период
+AllTime|All time|Всё время
+ThisMonth|This month|Этот месяц
+LastMonth|Last month|Прошлый месяц
+Last7Days|Last 7 days|Последние 7 дней
+EventType|Event|Событие
+KeyEventsOnly|Key events only|Только ключевые
+DidBy|by|сделал
+WhatHappened|What happened|Что происходило
+ActTaskCreated|task created|создана задача
+ActProjectCreated|project created|создан проект
+ActPlanCreated|plan item added|добавлен пункт плана
+ActNoteCreated|note added|добавлена заметка
+ActConnCreated|link created|создана связка
+ActPersonCreated|person added|добавлен человек
+ActStatus|status|статус
+ActRescheduledFrom|moved from|перенесено с
+ActRescheduledTo|to|на
+ActAssigned|added|добавлен участник
+ActUnassigned|removed|снят участник
+ActCheckAdded|checklist: added|чек-лист: добавлен пункт
+ActCheckDone|checklist: done|чек-лист: выполнено
+ActCheckUndone|checklist: unchecked|чек-лист: снята отметка
+ActNoteAdded|note added|добавлена заметка
+ActApproved|approved|одобрено
+ActReturned|returned for work|возвращено на доработку
+ActCompleted|done|выполнена
+ActReopened|reopened|открыта заново
+ActDeleted|moved to trash|перемещено в корзину
+ActRestored|restored|восстановлено
+ActMemberAdded|member added|добавлен участник
+ActMemberRemoved|member removed|убран участник
+ActLinked|linked with|связан с
+ActUnlinked|unlinked from|отвязан от
+ActArchived|archived|в архиве
+ActToTask|turned into a task|превращено в задачу
+ActUndone|undone|отменено
+ActRenamed|renamed|переименовано
+ActRecurrence|repeat set|задан повтор
+FieldTitle|title|название
+FieldDescription|description|описание
+FieldDue|due|срок
+FieldStart|start|начало
+FieldTime|time|время
+FieldEffort|effort|сложность
+FieldProject|project|проект
+FieldTags|tags|теги
+FieldMilestone|milestone|веха
+FieldWaiting|waiting for|чего ждём
+FieldBody|text|текст
+FieldBinding|binding|привязка
+FieldHorizon|horizon|горизонт
+FieldName|name|название
+FieldKey|code|код
+FieldOwner|responsible|ответственный
+FieldTarget|target date|целевая дата
+FieldPersonal|personal|личное
+FieldRole|role|роль
+FieldAssignment|assignment|что сделать
+FieldColor|color|цвет
+FieldContacts|contacts|контакты
+FieldPlanStatus|plan status|статус пункта
+MdProjectLog|project journal|журнал проекта
+MdAllLog|journal of all projects|журнал всех проектов
+MdPeriod|Period|Период
+MdOwner|Responsible|Ответственный
+MdMembers|Members|Участники
+MdLinks|Links|Связки
+MdStatusLabel|Project status|Статус проекта
+MdExported|Exported|Выгружено
+MdSummary|Summary|Сводка
+MdTasksOn|Tasks on|Задачи на
+MdJournal|Journal|Журнал
+MdPlan|Plan|План
+MdNotes|Notes|Заметки
+MdDue|Due|Срок
+MdTask|Task|Задача
+MdStatus|Status|Статус
+MdResp|Responsible|Ответственный
+MdExecs|Executors|Исполнители
+MdTasksCount|Tasks|Задач
+MdDoneCount|done|завершено
+MdInWork|in progress|в работе
+MdWaitingC|waiting|ожидает
+MdOverdueC|overdue|просрочено
+MdApprovals|Approvals|Одобрений
+MdReturns|returns for work|возвратов на доработку
+MdDidBy|By|Сделал
+MdRespBy|Responsible|Ответственный
+MdApprovedBy|Approved by|Одобрил
+MdComment|Comment|Комментарий
+MdForTask|for task|к задаче
+MdForProject|project note|заметка проекта
+MdForDay|day note|заметка дня
+MdSections|Sections|Разделы
+MdDetail|Journal detail|Подробность журнала
+MdAllEvents|All events|Все события
+MdKeyEvents|Key events only|Только ключевые
+MdIncludeSummary|Summary|Сводка
+MdIncludeTasks|Tasks on export date|Задачи на дату выгрузки
+MdIncludeJournal|Journal|Журнал
+MdIncludePlan|Plan|План
+MdIncludeNotes|Project notes|Заметки проекта
+MdIncludeMembers|Members|Участники
+MdNotesTitle|Notes|Заметки
+MdDayTitle|Day|День
+ExportDone|Exported|Выгружено
+ShowInFolder|Show in folder|Показать в папке
+IcsExport|Export calendar (.ics)|Экспорт календаря (.ics)
+IcsScope|What to export|Что выгружать
+IcsCurrentFilter|Current filter|Текущий фильтр
+IcsEverything|Everything|Всё
+IcsIncludeDone|Include completed|Включать завершённые
+IcsMilestones|Include milestones|Включать вехи
+IcsGoogleHint|Outlook updates events on re-import. Google Calendar may create copies.|Outlook при повторном импорте обновляет события. Google Calendar может создать копии.
+IcsMilestonePrefix|Milestone:|Веха:
+Days30|Next 30 days|Следующие 30 дней
+Days90|Next 90 days|Следующие 90 дней
+Days365|Next year|Следующий год
+SetGeneral|General|Общие
+SetHome|Home screen|Главный экран
+SetCalendar|Calendar|Календарь
+SetCards|Cards and pages|Карточки и страницы
+SetStatuses|Statuses|Статусы
+SetEffort|Effort|Сложность
+SetTags|Tags|Теги
+SetNotes|Notes|Заметки
+SetMenu|Side menu|Боковое меню
+SetLook|Appearance|Внешний вид
+SetSecurity|Security|Безопасность
+SetData|Data|Данные
+SetKeys|Keyboard|Горячие клавиши
+Language|Language|Язык
+MyName|My name|Моё имя
+Time24|24-hour time|24-часовой формат
+FirstDayOfWeek|First day of week|Первый день недели
+Monday|Monday|Понедельник
+Sunday|Sunday|Воскресенье
+NoProjectPersonal|Tasks without a project are personal|Задачи без проекта считаются личными
+OpenAtStart|Open at start|Открывать при запуске
+OpenToday|Current month|Текущий месяц
+OpenLast|Last viewed|Последний просмотренный
+OpenDayPage|Today's page|Сегодняшний день
+LeftPanel|Left panel|Левая панель
+RightPanel|Right panel|Правая панель
+HiddenW|Hidden|Скрыта
+HorizonDays|Horizon, days|Горизонт, дней
+FocusSize|Focus list size|Размер списка Фокуса
+FocusOrder|Focus sort order|Порядок сортировки Фокуса
+OverdueFirst|Overdue first|Просроченные первыми
+ResetWidths|Reset panel widths|Сбросить ширину панелей
+DefaultView|Default view|Вид по умолчанию
+SixWeeks|Always 6 weeks|Всегда 6 недель
+WeekNumbers|Week numbers|Номера недель
+ShadeWeekends|Shade weekends|Подсвечивать выходные
+Holidays|Holidays|Праздники
+HolidaysDayOff|Shade holidays like weekends|Подсвечивать праздники как выходные
+CompletedTasks|Completed tasks|Завершённые задачи
+CompShow|Show|Показывать
+CompDim|Dim|Приглушать
+CompHide|Hide|Скрывать
+ChipContents|Task chip shows|На плашке задачи
+ChipProjectColor|Project color|Цвет проекта
+ChipStatus|Status|Статус
+ChipTime|Time|Время
+ChipAvatar|Responsible|Ответственный
+ChipImportance|Importance flag|Флажок важности
+ChipTags|Other tags|Остальные теги
+ShadeProjectDates|Shade project dates when filtered|Заливка дат проекта при фильтре
+CardFields|Brief card shows|Краткая карточка показывает
+TaskBlocks|Task page blocks|Блоки страницы задачи
+AddStatus|Add status|Добавить статус
+DefaultForNew|Default for new tasks|По умолчанию для новых
+AfterApproval|After approval|После одобрения
+StatusInUse|Move its tasks to another status first|Сначала перенесите задачи на другой статус
+CategoryLabel|Category|Категория
+MergeInto|Merge into|Слить с
+TagMerged|Tags merged|Теги объединены
+ImportanceLevel|Importance|Важность
+CellSize|Cell size|Размер ячейки
+SizeSmall|Small|Маленький
+SizeMedium|Medium|Средний
+SizeLarge|Large|Большой
+FooterShow|Show footer|Показывать подвал
+FooterDates|Show dates|Показывать даты
+MenuItems|Menu items|Пункты меню
+CompactMenu|Icons only|Только иконки
+Density|Density|Плотность
+DensCompact|Compact|Компактно
+DensNormal|Normal|Обычно
+DensRoomy|Roomy|Свободно
+UiScale|Interface scale|Масштаб интерфейса
+Accent|Accent color|Акцентный цвет
+Animations|Animations|Анимации
+AnimOn|On|Включены
+AnimOff|Off|Выключены
+PinOnStart|PIN at start|PIN при запуске
+SetPin|Set PIN|Установить PIN
+ChangePin|Change PIN|Сменить PIN
+RemovePin|Remove PIN|Снять PIN
+AutoLock|Auto-lock after inactivity|Автоблокировка при бездействии
+Never|Never|Никогда
+Minutes|min|мин
+HideFromCapture|Hide window from screen capture|Скрывать окно от записи экрана
+DataFolder|Data folder|Папка данных
+OpenFolder|Open folder|Открыть папку
+PortableLoc|Portable, next to the program|Портативно, рядом с программой
+ProfileLoc|In the user profile|В профиле пользователя
+AutoBackups|Automatic backups on exit|Автобэкап при выходе
+ExportAll|Export all data|Экспорт всех данных
+TrashLabel|Trash|Корзина
+EmptyTrash|Empty trash|Очистить корзину
+CheckIntegrity|Check integrity|Проверить целостность
+IntegrityOk|Data is intact|Данные в порядке
+IntegrityBad|Data is damaged. Restore from a backup.|Данные повреждены. Восстановите из бэкапа.
+ShortcutDesktop|Desktop shortcut|Ярлык на рабочем столе
+ShortcutStart|Start menu shortcut|Ярлык в меню Пуск
+ShortcutCreated|Shortcut created|Ярлык создан
+ResetSection|Reset to defaults|Сбросить к умолчанию
+ShowHiddenBlocks|Show hidden blocks|Показать скрытые блоки
+BackupReminder|Remind to export after 30 days|Напоминать об экспорте через 30 дней
+TodaySummary|Today summary at start|Сводка дня при запуске
+EnterPin|Enter PIN|Введите PIN
+PinWait|Too many attempts. Try again in|Слишком много попыток. Повторите через
+Seconds|s|с
+PinNew|New PIN|Новый PIN
+PinRepeat|Repeat PIN|Повторите PIN
+PinCurrent|Current PIN|Текущий PIN
+PinMismatch|PINs do not match|PIN не совпадает
+PinHint|4 digits, asked every time the app starts.|4 цифры, спрашивается при каждом запуске.
+PinOn|PIN is on|PIN включён
+PinOff|No PIN|Без PIN
+PinSetMsg|PIN set|PIN установлен
+PinRemovedMsg|PIN removed|PIN снят
+LockNow|Lock|Заблокировать
+ExportTitle|Export all data|Экспорт всех данных
+ExportHint|One file with all projects, tasks, notes, the journal and settings.|Один файл со всеми проектами, задачами, заметками, журналом и настройками.
+BackupPassword|Backup password|Пароль бэкапа
+BackupPasswordPh|Recommended|Рекомендуется
+NoPasswordWarn|Without a password anyone who gets the file can read it.|Без пароля файл прочитает любой, кто его получит.
+ExportOk|Backup saved|Бэкап сохранён
+ImportTitle|Import from backup|Импорт из бэкапа
+ImportReplaceWarn|Current data will be replaced. A safety copy is saved first.|Текущие данные будут заменены. Перед этим сохраняется страховочная копия.
+ResetPinOnImport|Reset PIN|Сбросить PIN
+ImportOk|Data imported|Данные импортированы
+BackupFrom|Backup from|Бэкап от
+PasswordPh|Password|Пароль
+ErrIo|Could not read or write the file|Не удалось прочитать или записать файл
+ErrCorrupt|The file is damaged|Файл повреждён
+ErrWrongPin|Wrong PIN|Неверный PIN
+ErrThrottled|Too many attempts. Wait a little.|Слишком много попыток. Подождите.
+ErrWrongPassword|Wrong password|Неверный пароль
+ErrTooNew|The file was made by a newer Zenithar|Файл создан более новой версией Zenithar
+ErrNotFound|Not found|Не найдено
+ErrInvalid|Check the input|Проверьте ввод
+ErrCrypto|Encryption error|Ошибка шифрования
+ExportReminder|No full export for over 30 days|Полного экспорта не было больше 30 дней
+WelcomeTitle|Welcome to Zenithar|Добро пожаловать в Zenithar
+WelcomeHint|Plans, tasks and notes. Everything stays on this computer.|Планы, задачи и заметки. Всё хранится только на этом компьютере.
+YourName|What is your name?|Как вас зовут?
+YourNamePh|Your name|Ваше имя
+StartEmpty|Start empty|Начать с пустого
+StartDemo|Open a demo project|Открыть демо-проект
+ImportBackup|Import from backup|Импорт из бэкапа
+DemoRemove|Remove demo data|Удалить демо-данные
+DemoRemoved|Demo data removed|Демо-данные удалены
+SearchPh|Search tasks, notes, projects, people|Поиск по задачам, заметкам, проектам, людям
+SrTasks|Tasks|Задачи
+SrNotes|Notes|Заметки
+SrProjects|Projects|Проекты
+SrPlan|Plan|План
+SrPeople|People|Люди
+SrLinks|Links|Связки
+SrGoToDate|Go to date|Перейти к дате
+SrRecent|Recently opened|Недавно открытые
+SrNothing|Nothing found|Ничего не найдено
+TrashEmpty|Trash is empty|Корзина пуста
+TrashHint|Deleted items are kept for 30 days.|Удалённое хранится 30 дней.
+DeleteForever|Delete forever|Удалить навсегда
+SummaryToday|Today|Сегодня
+SummaryOverdue|overdue|просрочено
+KeysTitle|Keyboard|Горячие клавиши
+ConfirmDelete|Delete?|Удалить?
+ConfirmDeleteProject|The project goes to the trash with its tasks and notes.|Проект уйдёт в корзину вместе с задачами и заметками.
+ConfirmDeleteTask|The task goes to the trash with its notes and checklist.|Задача уйдёт в корзину вместе с заметками и чек-листом.
+ConfirmDeleteNote|The note goes to the trash.|Заметка уйдёт в корзину.
+ConfirmEmptyTrash|Everything in the trash is deleted for good.|Всё из корзины удалится навсегда.
+ConfirmReplace|Replace all current data?|Заменить все текущие данные?
+Total|Total|Всего
+OfWord|of|из
+EmptyCalendarHint|Double-click a day to add a task|Двойной щелчок по дню добавляет задачу
+NoTasksInRange|Nothing planned for the next weeks|На ближайшие недели ничего не запланировано
+FocusEmpty|Nothing urgent. Good moment for the plan.|Ничего срочного. Хорошее время для плана.
+NoDateEmpty|All tasks have dates|У всех задач есть даты
+DayNotesEmpty|No notes for this day|Заметок на этот день нет
+ExecutorsShort|exec.|исп.
+EmptyTasksTitle|No tasks match|Нет подходящих задач
+ShowClosed|Show completed|Показать завершённые
+Selected|Selected|Выбрано
+ColStatus|Status|Статус
+ColTask|Task|Задача
+ColProject|Project|Проект
+ColDue|Due|Срок
+ColResp|Resp.|Отв.
+ColImportance|Importance|Важность
+ColEffort|Effort|Сл.
+ColChecklist|Checklist|Чек-лист
+ColTags|Tags|Теги
+ColUpdated|Updated|Изменено
+GroupNoDate|No date|Без даты
+GroupLater|Later|Позже
+DayPage|Day|День
+AddTask|Task|Задача
+PersonTasks|Tasks by role|Задачи по ролям
+PersonProjects|Projects|Проекты
+Loading|Loading|Загрузка
+PeopleLabel|People|Люди
+Untouched|No changes|Без изменений
+KeyNewTask|New task|Новая задача
+KeyNewNote|New note|Новая заметка
+KeySearch|Search|Поиск
+KeyUndo|Undo|Отменить
+KeyRedo|Redo|Повторить
+KeyToday|Today|Сегодня
+KeyViews|Month, week, day|Месяц, неделя, день
+KeyPrevNext|Previous or next period|Предыдущий или следующий период
+KeyBack|Back|Назад
+KeyLock|Lock|Заблокировать
+KeyViewsSaved|Saved views|Сохранённые виды
+KeyHelp|This list|Этот список
+WorkingDay|working day|рабочий день
+DayOffMoved|day off moved to|выходной перенесён на
+ResponsibleWord|Responsible|Ответственный
+ApprovalPending|Waiting for approval|Ждёт одобрения
+ApprovedMsg|Approved|Одобрено
+ReturnedMsg|Returned for work|Возвращено на доработку
+DemoProjectBuild|Demo: Renovation|Демо: Ремонт
+DemoProjectBlog|Demo: Blog|Демо: Блог
+DemoLinkName|Demo: Blog + renovation|Демо: Блог + ремонт
+DemoLinkDesc|We film the renovation for the blog; the blog brings clients.|Снимаем ремонт для блога, блог приводит клиентов.
+DemoTask1|Estimate for the client|Смета для клиента
+DemoTask2|Buy materials|Закупка материалов
+DemoTask3|Film a renovation video|Снять ролик о ремонте
+DemoTask4|Weekly planning|Еженедельная планёрка
+DemoTask5|Publish the video|Опубликовать ролик
+DemoPerson1|Ivan Petrov|Иван Петров
+DemoPerson2|Anna|Анна
+DemoTitle1|Foreman|Прораб
+DemoTitle2|Designer|Дизайнер
+DemoNote1|Call the supplier about delivery|Позвонить поставщику насчёт доставки
+DemoNote2|Video ideas\n- vertical 9:16\n- before and after\n[ ] buy a light|Идеи для ролика\n- вертикально 9:16\n- до и после\n[ ] купить свет
+DemoPlan1|Find a second foreman|Найти второго прораба
+DemoPlan2|Portfolio website|Сайт с портфолио
+DemoSynergy|Series of videos "How we build"|Серия роликов «Как мы строим»
