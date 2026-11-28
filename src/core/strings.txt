@@ -678,3 +678,6 @@ DemoNote2|Video ideas\n- vertical 9:16\n- before and after\n[ ] buy a light|Ид
 DemoPlan1|Find a second foreman|Найти второго прораба
 DemoPlan2|Portfolio website|Сайт с портфолио
 DemoSynergy|Series of videos "How we build"|Серия роликов «Как мы строим»
+MaxChips|Tasks per day cell|Задач в ячейке дня
+AutoLabel|Auto|Авто
+KeepFilter|Remember the filter between starts|Запоминать фильтр между запусками

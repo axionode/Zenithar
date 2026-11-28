@@ -1,4 +1,7 @@
 // Store tests (ADR-0019): run on Linux (sqlite3mc is portable) and on Windows.
+#ifdef _WIN32
+#include <windows.h>
+#endif
 #include <cstdio>
 #include <string>
 
@@ -276,5 +279,43 @@ TEST(store_status_settings) {
     CHECK(st.findOrCreateTag(L"клиент") == tg);
     st.mergeTag(tg, st.tags[0].id);
     CHECK(!st.tag(tg));
+    st.close();
+}
+
+TEST(store_restore_plan_link_member_role) {
+    Store st;
+    std::wstring path = tempPath("zn_test_restore.zndb");
+    CHECK(st.open(path, kKey, true).ok());
+    st.seed(L"Me");
+    Project a, b;
+    a.name = L"A";
+    b.name = L"B";
+    i64 pa = st.createProject(a), pb = st.createProject(b);
+    PlanItem p;
+    p.projectId = pa;
+    p.title = L"Цель";
+    i64 plan = st.createPlan(p);
+    PlanItem child;
+    child.projectId = pa;
+    child.parentId = plan;
+    child.title = L"Шаг";
+    st.createPlan(child);
+    CHECK(st.planItems(pa, 0).size() == 2);
+    st.deletePlan(plan);
+    CHECK(st.planItems(pa, 0).empty());
+    st.restorePlan(plan);
+    CHECK(st.planItems(pa, 0).size() == 2);
+    Connection c;
+    c.name = L"Связка";
+    c.projects = {pa, pb};
+    i64 cid = st.createConnection(c);
+    st.deleteConnection(cid);
+    CHECK(st.connectionsOf(pa).empty());
+    st.restoreConnection(cid);
+    CHECK(st.connectionsOf(pa).size() == 1);
+    st.addMember(pa, st.meId());
+    st.setMemberRole(pa, st.meId(), L"Заказчик");
+    auto m = st.members(pa);
+    CHECK(m.size() == 1 && m[0].second == L"Заказчик");
     st.close();
 }

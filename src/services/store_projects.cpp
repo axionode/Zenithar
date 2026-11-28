@@ -133,6 +133,12 @@ void Store::addMember(i64 projectId, i64 personId, const std::wstring& role) {
     changed();
 }
 
+void Store::setMemberRole(i64 projectId, i64 personId, const std::wstring& role) {
+    Stmt s = db_.prep("UPDATE project_member SET role=? WHERE project_id=? AND person_id=?");
+    s.bind(1, role).bind(2, projectId).bind(3, personId).run();
+    changed();
+}
+
 void Store::removeMember(i64 projectId, i64 personId) {
     Stmt s = db_.prep("DELETE FROM project_member WHERE project_id=? AND person_id=?");
     s.bind(1, projectId).bind(2, personId).run();
@@ -262,6 +268,15 @@ void Store::saveConnection(const Connection& b, const Connection& a) {
     tx.commit();
     loadRefs();
     pushUndo([this, a, b] { saveConnection(a, b); }, [this, a, b] { saveConnection(b, a); });
+    changed();
+}
+
+void Store::restoreConnection(i64 id) {
+    Stmt s = db_.prep("UPDATE connection SET deleted_at=NULL WHERE id=?");
+    s.bind(1, id).run();
+    loadRefs();
+    if (const Connection* c = connection(id)) log(connAct(*c, Action::Restored));
+    pushUndo([this, id] { deleteConnection(id); }, [this, id] { restoreConnection(id); });
     changed();
 }
 
@@ -428,6 +443,26 @@ void Store::deletePlan(i64 id) {
             r.bind(1, id).bind(2, id).bind(3, now).run();
         },
         [this, id] { deletePlan(id); });
+    changed();
+}
+
+void Store::restorePlan(i64 id) {
+    Stmt q = db_.prep("SELECT id,uuid,project_id,connection_id,title,deleted_at FROM plan_item WHERE id=?");
+    q.bind(1, id);
+    if (!q.step()) return;
+    PlanItem p;
+    p.id = id;
+    p.uuid = colUuid(q, 1);
+    p.projectId = q.i(2);
+    p.connectionId = q.i(3);
+    p.title = q.text(4);
+    std::string when = q.utf8(5);
+    Tx tx(db_);
+    Stmt s = db_.prep("UPDATE plan_item SET deleted_at=NULL WHERE (id=? OR parent_id=?) AND deleted_at=?");
+    s.bind(1, id).bind(2, id).bind(3, when).run();
+    log(planAct(p, Action::Restored));
+    tx.commit();
+    pushUndo([this, id] { deletePlan(id); }, [this, id] { restorePlan(id); });
     changed();
 }
 

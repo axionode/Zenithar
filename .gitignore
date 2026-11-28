@@ -3,3 +3,4 @@ dist/Zenithar Data/
 dist/debug-*.flag
 dist/debug-*.log
 *.znbackup
+dist/

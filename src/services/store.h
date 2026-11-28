@@ -162,6 +162,7 @@ public:
     std::vector<std::pair<i64, std::wstring>> members(i64 projectId);
     void addMember(i64 projectId, i64 personId, const std::wstring& role = {});
     void removeMember(i64 projectId, i64 personId);
+    void setMemberRole(i64 projectId, i64 personId, const std::wstring& role);
     ProjectStats projectStats(i64 projectId, Date today);
     void setProjectMap(i64 id, double x, double y, bool has);
     void moveProject(i64 id, double sort);
@@ -170,12 +171,14 @@ public:
     i64 createConnection(Connection c);
     void saveConnection(const Connection& before, const Connection& after);
     void deleteConnection(i64 id);
+    void restoreConnection(i64 id);
 
     // strategic plan
     std::vector<PlanItem> planItems(i64 projectId, i64 connectionId);
     i64 createPlan(PlanItem p);
     void savePlan(const PlanItem& before, const PlanItem& after);
     void deletePlan(i64 id);
+    void restorePlan(i64 id);
     void movePlan(i64 id, double sort, i64 parentId);
     i64 planToTask(i64 planId, Task t, std::vector<TaskPerson> people);
 

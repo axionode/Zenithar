@@ -48,11 +48,15 @@ enum class Font : int {
     BodyStrong,    // 14 semibold
     Subtitle,      // 16 semibold
     Title,         // 22 semibold
-    Amount,        // 14 semibold tabular
-    AmountSmall,   // 12 regular tabular
-    AmountMid,     // 18 semibold tabular
-    AmountLarge,   // 26 light tabular
-    AmountHuge,    // 40 light tabular
+    H1,            // 19 semibold (Markdown)
+    H2,            // 16.5 semibold
+    H3,            // 14.5 semibold
+    Mono,          // 13 monospace
+    Num,           // 12 tabular
+    Day,           // 13 tabular
+    DayStrong,     // 13 semibold tabular
+    Tiny,          // 11
+    Big,           // 30 light
     PinDigit,      // 28 light
     Count
 };
@@ -87,8 +91,22 @@ public:
     void polyline(const std::vector<Pt>& pts, Color c, float width);
     void area(const std::vector<Pt>& pts, float baseY, Color top, Color bottom);
     void shadow(const Rect& r, float radius, float spread, float alpha);
+    void pie(float cx, float cy, float radius, float a0, float a1, Color c);
+    void polygon(const std::vector<Pt>& pts, Color fill);
+    void smoothBlob(const std::vector<Pt>& hull, float inflate, Color fill, Color stroke);  // rounded hull around points
+    void dashedRound(const Rect& r, float radius, Color c, float width = 1.0f);
+    void dashedLine(float x1, float y1, float x2, float y2, Color c, float width = 1.0f);
 
     // text
+    struct Span { int start, len; unsigned style; };  // style: 1 bold, 2 italic, 4 strike, 8 code
+    // Wrapped text with style spans. Returns the height drawn (or that would be drawn when measureOnly).
+    float richText(std::wstring_view s, const std::vector<Span>& spans, const Rect& r, Font f, Color c, bool measureOnly = false,
+                   bool strikeAll = false);
+    // Hit testing on wrapped text (TextArea)
+    int hitTestWrapped(std::wstring_view s, Font f, float width, float x, float y);
+    void caretWrapped(std::wstring_view s, Font f, float width, int index, float& x, float& y, float& h);
+    std::vector<Rect> rangeRectsWrapped(std::wstring_view s, Font f, float width, int a, int b);
+    int lineStartWrapped(std::wstring_view s, Font f, float width, int index, int deltaLines, float keepX);
     void text(std::wstring_view s, const Rect& r, Font f, Color c, Align a = Align::Left, bool ellipsis = true);
     void textWrapped(std::wstring_view s, const Rect& r, Font f, Color c, Align a = Align::Left);
     float measure(std::wstring_view s, Font f);
@@ -134,6 +152,11 @@ private:
     ComPtr<ID2D1SolidColorBrush> brush_;
     ComPtr<ID2D1StrokeStyle> roundStroke_;
     ComPtr<ID2D1StrokeStyle> flatStroke_;
+    ComPtr<ID2D1StrokeStyle> dashStroke_;
+    ComPtr<IDWriteTextFormat> wrapFormats_[(int)Font::Count];
+    std::unordered_map<std::wstring, ComPtr<IDWriteTextLayout>> richLayouts_;
+    IDWriteTextLayout* wrapLayout(std::wstring_view s, Font f, float width);
+    std::wstring monoFamily_;
     ComPtr<IDWriteTextFormat> formats_[(int)Font::Count];
     ComPtr<IDWriteTypography> tnum_;
     ComPtr<IDWriteInlineObject> ellipsis_[(int)Font::Count];

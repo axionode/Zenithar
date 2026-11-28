@@ -7,6 +7,7 @@
 
 #include <cstdarg>
 #include <cstdio>
+#include <algorithm>
 #include <memory>
 
 #include "app/app.h"
@@ -32,21 +33,43 @@ namespace {
 constexpr UINT_PTR kTimerCaret = 1, kTimerLock = 2, kTimerToast = 3;
 constexpr wchar_t kClass[] = L"ZenitharWindow";
 
+// DIPs include the interface scale from settings (ADR-0013).
 float dipScale(HWND h) {
+    if (g_app) return g_app->gfx.scale();
     UINT d = GetDpiForWindow(h);
     return (d ? d : 96) / 96.0f;
 }
 
+LPCWSTR cursorFor(ui::Cursor c) {
+    switch (c) {
+        case ui::Cursor::Hand: return IDC_HAND;
+        case ui::Cursor::IBeam: return IDC_IBEAM;
+        case ui::Cursor::SizeWE: return IDC_SIZEWE;
+        case ui::Cursor::SizeNS: return IDC_SIZENS;
+        case ui::Cursor::SizeNWSE: return IDC_SIZENWSE;
+        case ui::Cursor::SizeAll: return IDC_SIZEALL;
+        case ui::Cursor::No: return IDC_NO;
+        default: return IDC_ARROW;
+    }
+}
+
 void render(HWND h) {
     if (!g_app) return;
-    g_app->frame();
+    if (g_dbg) {
+        LARGE_INTEGER f, a, b;
+        QueryPerformanceFrequency(&f);
+        QueryPerformanceCounter(&a);
+        g_app->frame();
+        QueryPerformanceCounter(&b);
+        dbg("frame %.2f ms", (double)(b.QuadPart - a.QuadPart) * 1000.0 / (double)f.QuadPart);
+    } else {
+        g_app->frame();
+    }
     // cursor follows the last frame
     POINT pt;
     GetCursorPos(&pt);
     if (WindowFromPoint(pt) == h) {
-        LPCWSTR c = IDC_ARROW;
-        if (g_app->ctx.cursor == ui::Cursor::Hand) c = IDC_HAND;
-        else if (g_app->ctx.cursor == ui::Cursor::IBeam) c = IDC_IBEAM;
+        LPCWSTR c = cursorFor(g_app->ctx.cursor);
         ScreenToClient(h, &pt);
         if (pt.y >= 0) SetCursor(LoadCursorW(nullptr, c));
     }
@@ -75,7 +98,8 @@ LRESULT hitTest(HWND h, LPARAM lp) {
     GetClientRect(h, &rc);
     float s = dipScale(h);
     bool maxed = IsZoomed(h);
-    int border = (int)(6 * s);
+    UINT dpi = GetDpiForWindow(h);
+    int border = (int)(6 * (dpi ? dpi : 96) / 96.0f);
     if (!maxed) {
         bool l = pt.x < border, r = pt.x >= rc.right - border, t = pt.y < border, b = pt.y >= rc.bottom - border;
         if (t && l) return HTTOPLEFT;
@@ -127,20 +151,21 @@ LRESULT CALLBACK wndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             return DefWindowProcW(h, msg, wp, -1);  // do not let Windows repaint a non-client frame
         case WM_GETMINMAXINFO: {
             auto* mm = reinterpret_cast<MINMAXINFO*>(lp);
-            float s = dipScale(h);
-            mm->ptMinTrackSize.x = (LONG)(520 * s);
-            mm->ptMinTrackSize.y = (LONG)(600 * s);
+            UINT dpi = GetDpiForWindow(h);
+            float s = (dpi ? dpi : 96) / 96.0f;
+            mm->ptMinTrackSize.x = (LONG)(760 * s);
+            mm->ptMinTrackSize.y = (LONG)(560 * s);
             return 0;
         }
         case WM_DPICHANGED: {
-            if (g_app) g_app->gfx.setDpi((float)HIWORD(wp));
+            if (g_app) g_app->gfx.setDpi((float)HIWORD(wp) * g_app->uiScale());
             auto* r = reinterpret_cast<RECT*>(lp);
             SetWindowPos(h, nullptr, r->left, r->top, r->right - r->left, r->bottom - r->top, SWP_NOZORDER | SWP_NOACTIVATE);
             return 0;
         }
         case WM_SIZE:
             if (g_app) {
-                if (wp == SIZE_MINIMIZED) { g_app->onMinimize(); return 0; }
+                if (wp == SIZE_MINIMIZED) return 0;
                 g_app->maximized = wp == SIZE_MAXIMIZED;
                 g_app->gfx.resize();
                 render(h);
@@ -213,12 +238,13 @@ LRESULT CALLBACK wndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
             return 0;  // no menu beep on Alt+key
         case WM_SETCURSOR:
             if (LOWORD(lp) == HTCLIENT && g_app) {
-                LPCWSTR c = IDC_ARROW;
-                if (g_app->ctx.cursor == ui::Cursor::Hand) c = IDC_HAND;
-                else if (g_app->ctx.cursor == ui::Cursor::IBeam) c = IDC_IBEAM;
-                SetCursor(LoadCursorW(nullptr, c));
+                SetCursor(LoadCursorW(nullptr, cursorFor(g_app->ctx.cursor)));
                 return TRUE;
             }
+            break;
+        case WM_SETTINGCHANGE:
+        case WM_TIMECHANGE:
+            if (g_app) InvalidateRect(h, nullptr, FALSE);
             break;
         case WM_TIMER:
             if (!g_app) break;
@@ -242,9 +268,10 @@ LRESULT CALLBACK wndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp) {
                 WINDOWPLACEMENT wpl{sizeof(wpl)};
                 GetWindowPlacement(h, &wpl);
                 RECT n = wpl.rcNormalPosition;
-                wchar_t buf[96];
-                swprintf(buf, 96, L"%ld,%ld,%ld,%ld,%d", n.left, n.top, n.right, n.bottom, IsZoomed(h) ? 1 : 0);
-                g_app->lib.catalog().setSetting("window", buf);
+                char buf[96];
+                snprintf(buf, sizeof(buf), "%ld,%ld,%ld,%ld,%d", (long)n.left, (long)n.top, (long)n.right, (long)n.bottom,
+                         IsZoomed(h) ? 1 : 0);
+                g_app->vault.setKv("window", buf);
                 g_app->shutdown();
                 g_app = nullptr;
             }
@@ -332,12 +359,13 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int show) {
     g_app = app.get();
 
     // restore window placement
-    std::wstring wpS = app->lib.catalog().setting("window");
+    std::string wpS = app->vault.kv("window");
     int maxed = 0;
     if (!wpS.empty()) {
         RECT r{};
-        if (swscanf(wpS.c_str(), L"%ld,%ld,%ld,%ld,%d", &r.left, &r.top, &r.right, &r.bottom, &maxed) == 5 &&
-            r.right - r.left > 300 && r.bottom - r.top > 300) {
+        long l = 0, t = 0, rr = 0, b = 0;
+        if (sscanf(wpS.c_str(), "%ld,%ld,%ld,%ld,%d", &l, &t, &rr, &b, &maxed) == 5 && rr - l > 300 && b - t > 300) {
+            r = {l, t, rr, b};
             WINDOWPLACEMENT wpl{sizeof(wpl)};
             wpl.rcNormalPosition = r;
             wpl.showCmd = SW_HIDE;

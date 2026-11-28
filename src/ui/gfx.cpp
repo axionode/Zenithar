@@ -1,6 +1,7 @@
 #include "ui/gfx.h"
 
 #include <algorithm>
+#include <initializer_list>
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
@@ -26,22 +27,27 @@ struct FontSpec {
     bool display;
     bool tnum;
     float spacing;
+    bool mono;
 };
 
 const FontSpec kFonts[(int)Font::Count] = {
-    {11, DWRITE_FONT_WEIGHT_SEMI_BOLD, false, false, 0.7f},  // Label
-    {12, DWRITE_FONT_WEIGHT_NORMAL, false, false, 0},        // Caption
-    {13, DWRITE_FONT_WEIGHT_NORMAL, false, false, 0},        // Small
-    {14, DWRITE_FONT_WEIGHT_NORMAL, false, false, 0},        // Body
-    {14, DWRITE_FONT_WEIGHT_SEMI_BOLD, false, false, 0},     // BodyStrong
-    {16, DWRITE_FONT_WEIGHT_SEMI_BOLD, false, false, 0},     // Subtitle
-    {22, DWRITE_FONT_WEIGHT_SEMI_BOLD, true, false, 0},      // Title
-    {14, DWRITE_FONT_WEIGHT_SEMI_BOLD, false, true, 0},      // Amount
-    {12, DWRITE_FONT_WEIGHT_NORMAL, false, true, 0},         // AmountSmall
-    {18, DWRITE_FONT_WEIGHT_SEMI_BOLD, true, true, 0},       // AmountMid
-    {26, DWRITE_FONT_WEIGHT_LIGHT, true, true, 0},           // AmountLarge
-    {40, DWRITE_FONT_WEIGHT_LIGHT, true, true, 0},           // AmountHuge
-    {28, DWRITE_FONT_WEIGHT_LIGHT, true, false, 0},          // PinDigit
+    {11, DWRITE_FONT_WEIGHT_SEMI_BOLD, false, false, 0.7f, false},  // Label
+    {12, DWRITE_FONT_WEIGHT_NORMAL, false, false, 0, false},        // Caption
+    {13, DWRITE_FONT_WEIGHT_NORMAL, false, false, 0, false},        // Small
+    {14, DWRITE_FONT_WEIGHT_NORMAL, false, false, 0, false},        // Body
+    {14, DWRITE_FONT_WEIGHT_SEMI_BOLD, false, false, 0, false},     // BodyStrong
+    {16, DWRITE_FONT_WEIGHT_SEMI_BOLD, false, false, 0, false},     // Subtitle
+    {22, DWRITE_FONT_WEIGHT_SEMI_BOLD, true, false, 0, false},      // Title
+    {19, DWRITE_FONT_WEIGHT_SEMI_BOLD, true, false, 0, false},      // H1
+    {16.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, false, false, 0, false},  // H2
+    {14.5f, DWRITE_FONT_WEIGHT_SEMI_BOLD, false, false, 0, false},  // H3
+    {13, DWRITE_FONT_WEIGHT_NORMAL, false, false, 0, true},         // Mono
+    {12, DWRITE_FONT_WEIGHT_NORMAL, false, true, 0, false},         // Num
+    {13, DWRITE_FONT_WEIGHT_NORMAL, false, true, 0, false},         // Day
+    {13, DWRITE_FONT_WEIGHT_SEMI_BOLD, false, true, 0, false},      // DayStrong
+    {11, DWRITE_FONT_WEIGHT_NORMAL, false, false, 0, false},        // Tiny
+    {30, DWRITE_FONT_WEIGHT_LIGHT, true, false, 0, false},          // Big
+    {28, DWRITE_FONT_WEIGHT_LIGHT, true, false, 0, false},          // PinDigit
 };
 
 // 24x24 stroke icons. Syntax: SVG absolute M L H V C Q A Z, plus R x y w h r (rounded rect) and O cx cy r (circle).
@@ -56,16 +62,15 @@ const char* iconPath(Icon id) {
         case Icon::ChevRight: return "M9 5.5L15.5 12L9 18.5";
         case Icon::ChevDown: return "M6 9L12 15L18 9";
         case Icon::ChevUp: return "M6 15L12 9L18 15";
+        case Icon::ChevsLeft: return "M12 6L6 12L12 18 M18.5 6L12.5 12L18.5 18";
+        case Icon::ChevsRight: return "M12 6L18 12L12 18 M5.5 6L11.5 12L5.5 18";
         case Icon::Search: return "O11 11 6.5 M16 16L20 20";
         case Icon::Lock: return "R5 10.5 14 10 2.5 M8 10.5V7.5A4 4 0 0 1 16 7.5V10.5";
         case Icon::Unlock: return "R5 10.5 14 10 2.5 M8 10.5V7.5A4 4 0 0 1 15.6 5.8";
         case Icon::Sliders: return "M4 7H13M17 7H20M4 17H7M11 17H20 O15 7 2 O9 17 2";
         case Icon::Grid: return "R4 4 7 7 1.8 R13 4 7 7 1.8 R4 13 7 7 1.8 R13 13 7 7 1.8";
         case Icon::List: return "M9 6.5H20M9 12H20M9 17.5H20 O4.8 6.5 0.6 O4.8 12 0.6 O4.8 17.5 0.6";
-        case Icon::Wallet: return "R3 6 18 14 2.5 M3 10H21 M16 14.5H17.5 M6 6L15.5 3.2A1.5 1.5 0 0 1 17.4 4.6V6";
         case Icon::Tag: return "M3.5 12.4V5A1.5 1.5 0 0 1 5 3.5H12.4L20.3 11.4A1.6 1.6 0 0 1 20.3 13.6L13.6 20.3A1.6 1.6 0 0 1 11.4 20.3Z O8.2 8.2 1.4";
-        case Icon::Pie: return "M11 4A8.5 8.5 0 1 0 20 13H11Z M14 2.5A8 8 0 0 1 21.5 10H14Z";
-        case Icon::Bars: return "M4 20.5H20 M7 16.5V11 M12 16.5V5.5 M17 16.5V8.5";
         case Icon::Calendar: return "R4 5 16 15 2.5 M4 10H20 M8.5 3V7 M15.5 3V7";
         case Icon::Trash: return "M4 7H20 M9.5 7V4.5H14.5V7 M6.5 7L7.4 19.2A1.5 1.5 0 0 0 8.9 20.5H15.1A1.5 1.5 0 0 0 16.6 19.2L17.5 7 M10 11V16.5 M14 11V16.5";
         case Icon::Pencil: return "M4 20L4.6 16.4L15.8 5.2A2.1 2.1 0 0 1 18.8 8.2L7.6 19.4Z M13.8 7.2L16.8 10.2";
@@ -75,65 +80,67 @@ const char* iconPath(Icon id) {
         case Icon::Download: return "M12 4V15 M7.5 10.5L12 15L16.5 10.5 M4 14.5V18.5A1.5 1.5 0 0 0 5.5 20H18.5A1.5 1.5 0 0 0 20 18.5V14.5";
         case Icon::ArrowUp: return "M12 19V5M6 11L12 5L18 11";
         case Icon::ArrowDown: return "M12 5V19M6 13L12 19L18 13";
-        case Icon::Swap: return "M4 8H18M14 4L18 8L14 12 M20 16H6M10 12L6 16L10 20";
+        case Icon::ArrowLeft: return "M19 12H5M11 6L5 12L11 18";
+        case Icon::ArrowRight: return "M5 12H19M13 6L19 12L13 18";
         case Icon::Dots: return "O6 12 1 O12 12 1 O18 12 1";
         case Icon::WinMin: return "M6.5 12H17.5";
         case Icon::WinMax: return "R6.5 6.5 11 11 1.5";
         case Icon::WinRestore: return "R6.5 9 8.5 8.5 1.2 M9.5 6.5H16A1.5 1.5 0 0 1 17.5 8V14.5";
         case Icon::WinClose: return "M7 7L17 17M17 7L7 17";
         case Icon::Shield: return "M12 3L19 6V11.5C19 16 16 19.4 12 21C8 19.4 5 16 5 11.5V6Z";
-        case Icon::Pulse: return "M2.5 12H7L9.5 6.5L14 17.5L16.5 12H21.5";
         case Icon::Info: return "O12 12 9 M12 11V16.5 O12 7.8 0.4";
         case Icon::Folder: return "M3 6.5A1.5 1.5 0 0 1 4.5 5H9.5L11.5 7H19.5A1.5 1.5 0 0 1 21 8.5V17.5A1.5 1.5 0 0 1 19.5 19H4.5A1.5 1.5 0 0 1 3 17.5Z";
         case Icon::Key: return "O8 15.5 4.5 M11.2 12.3L20 3.5 M16 7.5L18.5 10 M14 9.5L16 11.5";
         case Icon::Clock: return "O12 12 9 M12 7V12L15.5 14";
         case Icon::Archive: return "R3 4 18 5 1.2 M5 9V18.5A1.5 1.5 0 0 0 6.5 20H17.5A1.5 1.5 0 0 0 19 18.5V9 M10 13H14";
-        case Icon::ArrowLeft: return "M19 12H5M11 6L5 12L11 18";
         case Icon::Monitor: return "R3 4 18 12 1.5 M8 20H16 M12 16V20";
-        case Icon::Cart: return "M3 4H5.5L8 15.5H18L20.5 8H6.6 O9.5 19.5 1.3 O17 19.5 1.3";
-        case Icon::Food: return "M6 3V8A3 3 0 0 0 12 8V3 M9 11V21 M9 3V8 M17.5 21V3C15.5 5 15 8.5 15.5 12.5H17.5";
-        case Icon::Coffee: return "M5 9H16V14.5A4.5 4.5 0 0 1 11.5 19H9.5A4.5 4.5 0 0 1 5 14.5Z M16 10.5H17.5A2.5 2.5 0 0 1 17.5 15.5H16 M8 3.5V6 M11 3.5V6 M14 3.5V6";
-        case Icon::Bus: return "R5 3 14 15 2.5 M5 12H19 M5 7.5H19 M8 18V20.5 M16 18V20.5 O8.5 15 0.5 O15.5 15 0.5";
-        case Icon::Car: return "M3.5 16.5V12L6 7H18L20.5 12V16.5Z M3.5 12H20.5 O7.5 16.5 1.8 O16.5 16.5 1.8";
-        case Icon::Home: return "M4 10.5L12 4L20 10.5V19A1 1 0 0 1 19 20H5A1 1 0 0 1 4 19Z M9.5 20V14H14.5V20";
-        case Icon::Bolt: return "M13 2.5L5 13.5H11.5L10.5 21.5L19 10H12.5Z";
-        case Icon::Phone: return "R7 2.5 10 19 2.2 M11 18.5H13";
-        case Icon::Wifi: return "M2.5 9A13.5 13.5 0 0 1 21.5 9 M5.5 12.5A9 9 0 0 1 18.5 12.5 M8.5 16A4.5 4.5 0 0 1 15.5 16 O12 19.5 0.5";
-        case Icon::Heart: return "M12 20C5.5 15.6 3 12.2 3 8.8A4.5 4.5 0 0 1 12 6.8A4.5 4.5 0 0 1 21 8.8C21 12.2 18.5 15.6 12 20Z";
-        case Icon::Shirt: return "M8 3.5L3.5 6L2.5 10L5.5 11.5L7 10.5V20.5H17V10.5L18.5 11.5L21.5 10L20.5 6L16 3.5C15 5 13.6 5.8 12 5.8C10.4 5.8 9 5 8 3.5Z";
-        case Icon::Film: return "R3 4 18 16 2 M7.5 4V20 M16.5 4V20 M3 9H7.5 M3 15H7.5 M16.5 9H21 M16.5 15H21";
-        case Icon::Dumbbell: return "M6.5 7V17 M17.5 7V17 M3.5 9.5V14.5 M20.5 9.5V14.5 M6.5 12H17.5";
-        case Icon::Book: return "M12 6.5C10 5 7 4.5 3.5 5V18.5C7 18 10 18.5 12 20C14 18.5 17 18 20.5 18.5V5C17 4.5 14 5 12 6.5Z M12 6.5V20";
-        case Icon::Gift: return "R3.5 8 17 4 1 M5 12V19A1 1 0 0 0 6 20H18A1 1 0 0 0 19 19V12 M12 8V20 M12 8C11 5 8 3.5 7 5.5C6.3 7 8 8 12 8C16 8 17.7 7 17 5.5C16 3.5 13 5 12 8";
-        case Icon::Plane: return "M21 3L3 10.5L10 13.5L13.5 21Z M10 13.5L21 3";
-        case Icon::Paw: return "O6.5 10.5 1.7 O10 6.5 1.7 O14 6.5 1.7 O17.5 10.5 1.7 M8 17.2C8 14.2 10 12.2 12 12.2C14 12.2 16 14.2 16 17.2C16 19.2 14 19.6 12 18.9C10 19.6 8 19.2 8 17.2Z";
+        case Icon::Note: return "M5.5 4H18.5A1.5 1.5 0 0 1 20 5.5V14L14 20H5.5A1.5 1.5 0 0 1 4 18.5V5.5A1.5 1.5 0 0 1 5.5 4Z M14 20V15.5A1.5 1.5 0 0 1 15.5 14H20 M8 9H16 M8 12.5H12.5";
+        case Icon::Flag: return "M5.5 21V4 M5.5 4.5H17.5L15 8.75L17.5 13H5.5";
+        case Icon::Diamond: return "M12 3.5L20.5 12L12 20.5L3.5 12Z";
+        case Icon::Link: return "M10 14A4 4 0 0 0 15.7 14L18.5 11.2A4 4 0 0 0 12.8 5.5L11.5 6.8 M14 10A4 4 0 0 0 8.3 10L5.5 12.8A4 4 0 0 0 11.2 18.5L12.5 17.2";
+        case Icon::History: return "M4 12A8 8 0 1 0 6.5 6.2 M4 4V8H8 M12 8V12L15 14";
+        case Icon::Filter: return "M4 5H20L14 12.5V19L10 20.5V12.5Z";
+        case Icon::Grip: return "O9 6.5 1 O15 6.5 1 O9 12 1 O15 12 1 O9 17.5 1 O15 17.5 1";
+        case Icon::Resize: return "M20 13L13 20 M20 7.5L7.5 20 M20 18.5L18.5 20";
+        case Icon::Approve: return "M12 3L19 6V11.5C19 16 16 19.4 12 21C8 19.4 5 16 5 11.5V6Z M8.8 12.2L11.1 14.5L15.4 10";
+        case Icon::Return: return "M9 14.5L4.5 10L9 5.5 M4.5 10H14.5A5 5 0 0 1 14.5 20H11";
+        case Icon::Pin: return "M9 3.5H15 M10 3.5V9.5L7 13.5H17L14 9.5V3.5 M12 13.5V20.5";
+        case Icon::Columns: return "R4 4 16 16 2 M10 4V20 M15 4V20";
+        case Icon::Checklist: return "M4 6.5L5.5 8L8 5.5 M11 7H20 M4 12.5L5.5 14L8 11.5 M11 13H20 M11 18.5H20 O5.9 18.5 1.2";
+        case Icon::Plan: return "M4 20H9V15H14V10H19V4";
+        case Icon::FileMd: return "M6 3H14L19 8V21H6Z M14 3V8H19 M8.5 17V12.5L10.25 14.5L12 12.5V17 M14.5 12.5V17 M13.2 15.7L14.5 17L15.8 15.7";
+        case Icon::Graph: return "O6 7 2.3 O18 6 2.3 O12 18 2.3 M7.6 9L10.8 15.9 M16.6 7.9L13.3 16 M8.3 6.8L15.7 6.2";
+        case Icon::Inbox: return "M3.5 13.5L6 5H18L20.5 13.5V19H3.5Z M3.5 13.5H8.5L10 16H14L15.5 13.5H20.5";
+        case Icon::Copy: return "R8.5 8.5 11.5 11.5 2 M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6V14A1.5 1.5 0 0 0 6 15.5H8.5";
         case Icon::Repeat: return "M17 2.5L20.5 6L17 9.5 M3.5 11.5V10A4 4 0 0 1 7.5 6H20.5 M7 21.5L3.5 18L7 14.5 M20.5 12.5V14A4 4 0 0 1 16.5 18H3.5";
-        case Icon::Briefcase: return "R3 7 18 13 2 M8.5 7V5.5A1.5 1.5 0 0 1 10 4H14A1.5 1.5 0 0 1 15.5 5.5V7 M3 12.5H21";
-        case Icon::Building: return "M4 21V5A1 1 0 0 1 5 4H13A1 1 0 0 1 14 5V21 M14 10H19A1 1 0 0 1 20 11V21 M2.5 21H21.5 M7.5 8H10.5 M7.5 12H10.5 M7.5 16H10.5";
-        case Icon::Percent: return "M19 5L5 19 O7 7 2.2 O17 17 2.2";
-        case Icon::Receipt: return "M6 3H18V21L15.5 19.5L13.5 21L12 19.5L10.5 21L8.5 19.5L6 21Z M9 8H15 M9 12H15 M9 15.5H12.5";
-        case Icon::Box: return "M12 3L20.5 7.5V16.5L12 21L3.5 16.5V7.5Z M3.5 7.5L12 12L20.5 7.5 M12 12V21";
+        case Icon::Star: return "M12 3L14.7 8.6L20.8 9.4L16.3 13.6L17.5 19.7L12 16.7L6.5 19.7L7.7 13.6L3.2 9.4L9.3 8.6Z";
         case Icon::Users: return "O9 8 3.5 M2.5 20C2.5 16.5 5.5 14 9 14C12.5 14 15.5 16.5 15.5 20 M15.5 4.6A3.5 3.5 0 0 1 15.5 11.4 M18 14.3C20 15 21.5 17 21.5 20";
         case Icon::User: return "O12 8 4 M4.5 20.5C4.5 16.5 8 14 12 14C16 14 19.5 16.5 19.5 20.5";
-        case Icon::Wrench: return "M15 3.5A5 5 0 0 0 10.2 10.3L3.8 16.7A2.1 2.1 0 0 0 7.3 20.2L13.7 13.8A5 5 0 0 0 20.5 9L17 10.5L13.5 7Z";
-        case Icon::Fuel: return "M4 21V5A1.5 1.5 0 0 1 5.5 3.5H12.5A1.5 1.5 0 0 1 14 5V21 M3 21H15 M4 10H14 M14 8H16.5A1.5 1.5 0 0 1 18 9.5V16A1.5 1.5 0 0 0 21 16V8L18.5 5.5";
-        case Icon::Laptop: return "R4.5 5 15 10.5 1.5 M2.5 19H21.5";
-        case Icon::Bank: return "M3 9.5L12 4L21 9.5Z M5 9.5V17 M9.5 9.5V17 M14.5 9.5V17 M19 9.5V17 M3 20H21";
-        case Icon::Coins: return "O9 9 5.5 M15.96 9.58A5.5 5.5 0 1 1 9.58 14.05";
+        case Icon::Home: return "M4 10.5L12 4L20 10.5V19A1 1 0 0 1 19 20H5A1 1 0 0 1 4 19Z M9.5 20V14H14.5V20";
+        case Icon::Target: return "O12 12 8.5 O12 12 5 O12 12 1.5";
+        case Icon::Briefcase: return "R3 7 18 13 2 M8.5 7V5.5A1.5 1.5 0 0 1 10 4H14A1.5 1.5 0 0 1 15.5 5.5V7 M3 12.5H21";
+        case Icon::Building: return "M4 21V5A1 1 0 0 1 5 4H13A1 1 0 0 1 14 5V21 M14 10H19A1 1 0 0 1 20 11V21 M2.5 21H21.5 M7.5 8H10.5 M7.5 12H10.5 M7.5 16H10.5";
         case Icon::Hammer: return "M13 3.5L20.5 11L18 13.5L15.5 11L6 20.5A1.8 1.8 0 0 1 3.5 18L13 8.5L10.5 6Z";
         case Icon::Truck: return "M2.5 6.5H14.5V17H2.5Z M14.5 10H18.5L21.5 13.5V17H14.5 O6.5 17.5 1.8 O17.5 17.5 1.8";
-        case Icon::Megaphone: return "M3.5 10V14H7L15 18.5V5.5L7 10Z M7 14L8.5 19.5H11 M18.5 9.5A3 3 0 0 1 18.5 14.5";
-        case Icon::Music: return "M9 18V5L20 3V16 O6.5 18 2.5 O17.5 16 2.5";
+        case Icon::Laptop: return "R4.5 5 15 10.5 1.5 M2.5 19H21.5";
+        case Icon::Heart: return "M12 20C5.5 15.6 3 12.2 3 8.8A4.5 4.5 0 0 1 12 6.8A4.5 4.5 0 0 1 21 8.8C21 12.2 18.5 15.6 12 20Z";
+        case Icon::Book: return "M12 6.5C10 5 7 4.5 3.5 5V18.5C7 18 10 18.5 12 20C14 18.5 17 18 20.5 18.5V5C17 4.5 14 5 12 6.5Z M12 6.5V20";
         case Icon::Globe: return "O12 12 9 M3 12H21 M12 3C9.5 6 8.5 9 8.5 12C8.5 15 9.5 18 12 21C14.5 18 15.5 15 15.5 12C15.5 9 14.5 6 12 3Z";
-        case Icon::Cash: return "R2.5 6 19 12 2 O12 12 2.8 M6 9.5V14.5 M18 9.5V14.5";
-        case Icon::Card: return "R2.5 5 19 14 2.2 M2.5 10H21.5 M6 15H9.5";
-        case Icon::Star: return "M12 3L14.7 8.6L20.8 9.4L16.3 13.6L17.5 19.7L12 16.7L6.5 19.7L7.7 13.6L3.2 9.4L9.3 8.6Z";
+        case Icon::Megaphone: return "M3.5 10V14H7L15 18.5V5.5L7 10Z M7 14L8.5 19.5H11 M18.5 9.5A3 3 0 0 1 18.5 14.5";
+        case Icon::Film: return "R3 4 18 16 2 M7.5 4V20 M16.5 4V20 M3 9H7.5 M3 15H7.5 M16.5 9H21 M16.5 15H21";
+        case Icon::Music: return "M9 18V5L20 3V16 O6.5 18 2.5 O17.5 16 2.5";
         case Icon::Leaf: return "M5 19C5 10 10 5 20 4C19.5 14 14 19 5 19Z M5 19L13 11";
         case Icon::Sparkle: return "M12 3L13.8 10.2L21 12L13.8 13.8L12 21L10.2 13.8L3 12L10.2 10.2Z";
-        case Icon::Target: return "O12 12 8.5 O12 12 5 O12 12 1.5";
-        case Icon::Bed: return "M3 19V6 M3 15H21V19 M21 15V12A2.5 2.5 0 0 0 18.5 9.5H11V15 O7 11.5 1.8";
-        case Icon::Pill: return "M4.17 14.17L14.17 4.17A4 4 0 0 1 19.83 9.83L9.83 19.83A4 4 0 0 1 4.17 14.17Z M9.17 9.17L14.83 14.83";
-        case Icon::Baby: return "O12 12 8.5 O9.2 10.5 0.5 O14.8 10.5 0.5 M9.5 14.5C11 16 13 16 14.5 14.5";
+        case Icon::Coins: return "O9 9 5.5 M15.96 9.58A5.5 5.5 0 1 1 9.58 14.05";
+        case Icon::Cart: return "M3 4H5.5L8 15.5H18L20.5 8H6.6 O9.5 19.5 1.3 O17 19.5 1.3";
+        case Icon::Plane: return "M21 3L3 10.5L10 13.5L13.5 21Z M10 13.5L21 3";
+        case Icon::Wrench: return "M15 3.5A5 5 0 0 0 10.2 10.3L3.8 16.7A2.1 2.1 0 0 0 7.3 20.2L13.7 13.8A5 5 0 0 0 20.5 9L17 10.5L13.5 7Z";
+        case Icon::Box: return "M12 3L20.5 7.5V16.5L12 21L3.5 16.5V7.5Z M3.5 7.5L12 12L20.5 7.5 M12 12V21";
+        case Icon::Phone: return "R7 2.5 10 19 2.2 M11 18.5H13";
+        case Icon::Bolt: return "M13 2.5L5 13.5H11.5L10.5 21.5L19 10H12.5Z";
+        case Icon::Camera: return "M3.5 8.5A1.5 1.5 0 0 1 5 7H7.5L9 5H15L16.5 7H19A1.5 1.5 0 0 1 20.5 8.5V18A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18Z O12 13 3.5";
+        case Icon::Pulse: return "M2.5 12H7L9.5 6.5L14 17.5L16.5 12H21.5";
+        case Icon::Feather: return "M20 4C12 4 6 9 5.5 18.5L4 20.5 M5.5 18.5C12 18 17 14 20 4 M9 15H14";
         case Icon::Count: return "";
     }
     return "";
@@ -248,6 +255,10 @@ bool Gfx::init(HWND hwnd) {
     D2D1_STROKE_STYLE_PROPERTIES fp{D2D1_CAP_STYLE_FLAT, D2D1_CAP_STYLE_FLAT, D2D1_CAP_STYLE_FLAT,
                                     D2D1_LINE_JOIN_ROUND, 10.0f, D2D1_DASH_STYLE_SOLID, 0.0f};
     factory_->CreateStrokeStyle(&fp, nullptr, 0, &flatStroke_);
+    D2D1_STROKE_STYLE_PROPERTIES dp{D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND, D2D1_CAP_STYLE_ROUND,
+                                    D2D1_LINE_JOIN_ROUND, 10.0f, D2D1_DASH_STYLE_CUSTOM, 0.0f};
+    float dashes[] = {2.5f, 2.5f};
+    factory_->CreateStrokeStyle(&dp, dashes, 2, &dashStroke_);
     createFormats();
     RECT rc;
     GetClientRect(hwnd_, &rc);
@@ -259,6 +270,7 @@ bool Gfx::init(HWND hwnd) {
 void Gfx::shutdown() {
     releaseDevice();
     layouts_.clear();
+    richLayouts_.clear();
 }
 
 void Gfx::createFormats() {
@@ -269,17 +281,28 @@ void Gfx::createFormats() {
         BOOL exists = FALSE;
         return sys && SUCCEEDED(sys->FindFamilyName(name, &idx, &exists)) && exists;
     };
-    std::wstring text = has(L"Segoe UI Variable Text") ? L"Segoe UI Variable Text" : L"Segoe UI";
-    std::wstring display = has(L"Segoe UI Variable Display") ? L"Segoe UI Variable Display" : L"Segoe UI";
+    // Segoe UI ships with every Windows 10/11; the rest only matters on unusual systems (Wine, stripped images)
+    auto pick = [&](std::initializer_list<const wchar_t*> names) -> std::wstring {
+        for (const wchar_t* n : names) if (has(n)) return n;
+        return *names.begin();
+    };
+    std::wstring text = pick({L"Segoe UI Variable Text", L"Segoe UI", L"Tahoma", L"Arial", L"DejaVu Sans", L"Noto Sans", L"Liberation Sans"});
+    std::wstring display = pick({L"Segoe UI Variable Display", L"Segoe UI", L"Tahoma", L"Arial", L"DejaVu Sans", L"Noto Sans", L"Liberation Sans"});
+    monoFamily_ = pick({L"Cascadia Mono", L"Consolas", L"Courier New", L"DejaVu Sans Mono", L"Liberation Mono"});
     dwrite_->CreateTypography(&tnum_);
     if (tnum_) tnum_->AddFontFeature({DWRITE_FONT_FEATURE_TAG_TABULAR_FIGURES, 1});
     for (int i = 0; i < (int)Font::Count; ++i) {
         const FontSpec& s = kFonts[i];
-        dwrite_->CreateTextFormat((s.display ? display : text).c_str(), nullptr, s.weight, DWRITE_FONT_STYLE_NORMAL,
-                                  DWRITE_FONT_STRETCH_NORMAL, s.size, L"", &formats_[i]);
+        const std::wstring& fam = s.mono ? monoFamily_ : (s.display ? display : text);
+        dwrite_->CreateTextFormat(fam.c_str(), nullptr, s.weight, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, s.size, L"", &formats_[i]);
         if (formats_[i]) {
             formats_[i]->SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
             dwrite_->CreateEllipsisTrimmingSign(formats_[i].Get(), &ellipsis_[i]);
+        }
+        dwrite_->CreateTextFormat(fam.c_str(), nullptr, s.weight, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, s.size, L"", &wrapFormats_[i]);
+        if (wrapFormats_[i]) {
+            wrapFormats_[i]->SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP);
+            wrapFormats_[i]->SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, s.size * 1.42f, s.size * 1.1f);
         }
     }
 }
@@ -384,7 +407,8 @@ bool Gfx::begin(Color clear) {
     transforms_.clear();
     dc_->SetTransform(identity());
     dc_->Clear(dcol(clear));
-    if (layouts_.size() > 3000) layouts_.clear();
+    if (layouts_.size() > 4000) layouts_.clear();
+    if (richLayouts_.size() > 1500) richLayouts_.clear();
     return true;
 }
 
@@ -631,6 +655,211 @@ void Gfx::icon(Icon id, const Rect& r, Color c, float stroke) {
     dc_->SetTransform(mulM(m, cur));
     dc_->DrawGeometry(g, brush(c), stroke, roundStroke_.Get());
     dc_->SetTransform(cur);
+}
+
+
+// ---------------------------------------------------------------- extra primitives (Zenithar)
+
+void Gfx::pie(float cx, float cy, float radius, float a0, float a1, Color c) {
+    if (a1 - a0 <= 0.0005f) return;
+    if (a1 - a0 >= 2 * kPi - 0.0005f) { circle(cx, cy, radius, c); return; }
+    ComPtr<ID2D1PathGeometry> g;
+    factory_->CreatePathGeometry(&g);
+    ComPtr<ID2D1GeometrySink> s;
+    g->Open(&s);
+    s->BeginFigure({cx, cy}, D2D1_FIGURE_BEGIN_FILLED);
+    s->AddLine({cx + radius * std::sin(a0), cy - radius * std::cos(a0)});
+    s->AddArc({{cx + radius * std::sin(a1), cy - radius * std::cos(a1)}, {radius, radius}, 0, D2D1_SWEEP_DIRECTION_CLOCKWISE,
+               (a1 - a0) > kPi ? D2D1_ARC_SIZE_LARGE : D2D1_ARC_SIZE_SMALL});
+    s->EndFigure(D2D1_FIGURE_END_CLOSED);
+    s->Close();
+    dc_->FillGeometry(g.Get(), brush(c));
+}
+
+void Gfx::polygon(const std::vector<Pt>& pts, Color fill) {
+    if (pts.size() < 3) return;
+    ComPtr<ID2D1PathGeometry> g;
+    factory_->CreatePathGeometry(&g);
+    ComPtr<ID2D1GeometrySink> s;
+    g->Open(&s);
+    s->BeginFigure({pts[0].x, pts[0].y}, D2D1_FIGURE_BEGIN_FILLED);
+    for (size_t i = 1; i < pts.size(); ++i) s->AddLine({pts[i].x, pts[i].y});
+    s->EndFigure(D2D1_FIGURE_END_CLOSED);
+    s->Close();
+    dc_->FillGeometry(g.Get(), brush(fill));
+}
+
+// Rounded blob around a convex hull: offset each edge outwards and join with arcs.
+void Gfx::smoothBlob(const std::vector<Pt>& hull, float inflate, Color fill, Color stroke) {
+    if (hull.empty()) return;
+    if (hull.size() == 1) { circle(hull[0].x, hull[0].y, inflate, fill); if (stroke.a > 0) ring(hull[0].x, hull[0].y, inflate, stroke, 1); return; }
+    ComPtr<ID2D1PathGeometry> g;
+    factory_->CreatePathGeometry(&g);
+    ComPtr<ID2D1GeometrySink> s;
+    g->Open(&s);
+    size_t n = hull.size();
+    if (n == 2) {
+        // capsule around a segment; both caps sweep counter-clockwise on screen
+        Pt a = hull[0], b = hull[1];
+        float dx = b.x - a.x, dy = b.y - a.y, len = std::max(0.001f, std::sqrt(dx * dx + dy * dy));
+        Pt nm{-dy / len * inflate, dx / len * inflate};
+        s->BeginFigure({a.x + nm.x, a.y + nm.y}, D2D1_FIGURE_BEGIN_FILLED);
+        s->AddLine({b.x + nm.x, b.y + nm.y});
+        s->AddArc({{b.x - nm.x, b.y - nm.y}, {inflate, inflate}, 0, D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL});
+        s->AddLine({a.x - nm.x, a.y - nm.y});
+        s->AddArc({{a.x + nm.x, a.y + nm.y}, {inflate, inflate}, 0, D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL});
+        s->EndFigure(D2D1_FIGURE_END_CLOSED);
+        s->Close();
+        dc_->FillGeometry(g.Get(), brush(fill));
+        if (stroke.a > 0) dc_->DrawGeometry(g.Get(), brush(stroke), 1.0f, roundStroke_.Get());
+        return;
+    }
+    auto normal = [&](size_t i) {
+        Pt a = hull[i], b = hull[(i + 1) % n];
+        float dx = b.x - a.x, dy = b.y - a.y, len = std::max(0.001f, std::sqrt(dx * dx + dy * dy));
+        return Pt{dy / len, -dx / len};  // outward for counter-clockwise hull in y-down space
+    };
+    // orientation check: make normals point away from centroid
+    float cx = 0, cy = 0;
+    for (auto& p : hull) { cx += p.x; cy += p.y; }
+    cx /= n; cy /= n;
+    float sign = 1;
+    { Pt nn = normal(0); Pt m{(hull[0].x + hull[1 % n].x) / 2, (hull[0].y + hull[1 % n].y) / 2}; if ((m.x - cx) * nn.x + (m.y - cy) * nn.y < 0) sign = -1; }
+    for (size_t i = 0; i < n; ++i) {
+        Pt nn = normal(i);
+        nn.x *= sign; nn.y *= sign;
+        Pt a{hull[i].x + nn.x * inflate, hull[i].y + nn.y * inflate}, b{hull[(i + 1) % n].x + nn.x * inflate, hull[(i + 1) % n].y + nn.y * inflate};
+        if (i == 0) s->BeginFigure({a.x, a.y}, D2D1_FIGURE_BEGIN_FILLED);
+        else s->AddArc({{a.x, a.y}, {inflate, inflate}, 0, sign > 0 ? D2D1_SWEEP_DIRECTION_CLOCKWISE : D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL});
+        s->AddLine({b.x, b.y});
+    }
+    Pt n0 = normal(0);
+    n0.x *= sign; n0.y *= sign;
+    s->AddArc({{hull[0].x + n0.x * inflate, hull[0].y + n0.y * inflate}, {inflate, inflate}, 0,
+               sign > 0 ? D2D1_SWEEP_DIRECTION_CLOCKWISE : D2D1_SWEEP_DIRECTION_COUNTER_CLOCKWISE, D2D1_ARC_SIZE_SMALL});
+    s->EndFigure(D2D1_FIGURE_END_CLOSED);
+    s->Close();
+    dc_->FillGeometry(g.Get(), brush(fill));
+    if (stroke.a > 0) dc_->DrawGeometry(g.Get(), brush(stroke), 1.0f, roundStroke_.Get());
+}
+
+void Gfx::dashedRound(const Rect& r, float radius, Color c, float width) {
+    Rect q = r.inset(width * 0.5f);
+    dc_->DrawRoundedRectangle({drect(q), radius, radius}, brush(c), width, dashStroke_.Get());
+}
+
+void Gfx::dashedLine(float x1, float y1, float x2, float y2, Color c, float width) {
+    dc_->DrawLine({x1, y1}, {x2, y2}, brush(c), width, dashStroke_.Get());
+}
+
+IDWriteTextLayout* Gfx::wrapLayout(std::wstring_view s, Font f, float width) {
+    std::wstring key;
+    key.reserve(s.size() + 16);
+    key += L'W';
+    key += wchar_t('A' + (int)f);
+    key += std::to_wstring((int)(width * 4));
+    key += L'|';
+    key += s;
+    auto it = richLayouts_.find(key);
+    if (it != richLayouts_.end()) return it->second.Get();
+    ComPtr<IDWriteTextLayout> l;
+    IDWriteTextFormat* fmt = wrapFormats_[(int)f].Get();
+    if (!fmt) return nullptr;
+    std::wstring src(s);
+    if (src.empty()) src = L" ";
+    if (FAILED(dwrite_->CreateTextLayout(src.data(), (UINT32)src.size(), fmt, std::max(1.0f, width), 100000.0f, &l))) return nullptr;
+    IDWriteTextLayout* raw = l.Get();
+    richLayouts_.emplace(std::move(key), std::move(l));
+    return raw;
+}
+
+float Gfx::richText(std::wstring_view s, const std::vector<Span>& spans, const Rect& r, Font f, Color c, bool measureOnly, bool strikeAll) {
+    if (r.w <= 0) return 0;
+    std::wstring key;
+    key.reserve(s.size() + 24 + spans.size() * 6);
+    key += L'R';
+    key += wchar_t('A' + (int)f);
+    key += strikeAll ? L'S' : L's';
+    key += std::to_wstring((int)(r.w * 4));
+    for (auto& sp : spans) { key += L','; key += std::to_wstring(sp.start); key += L':'; key += std::to_wstring(sp.len); key += L':'; key += std::to_wstring(sp.style); }
+    key += L'|';
+    key += s;
+    IDWriteTextLayout* l = nullptr;
+    auto it = richLayouts_.find(key);
+    if (it != richLayouts_.end()) l = it->second.Get();
+    else {
+        ComPtr<IDWriteTextLayout> nl;
+        IDWriteTextFormat* fmt = wrapFormats_[(int)f].Get();
+        if (!fmt) return 0;
+        std::wstring src(s);
+        if (src.empty()) src = L" ";
+        if (FAILED(dwrite_->CreateTextLayout(src.data(), (UINT32)src.size(), fmt, std::max(1.0f, r.w), 100000.0f, &nl))) return 0;
+        for (auto& sp : spans) {
+            DWRITE_TEXT_RANGE tr{(UINT32)sp.start, (UINT32)sp.len};
+            if (sp.style & 1) nl->SetFontWeight(DWRITE_FONT_WEIGHT_SEMI_BOLD, tr);
+            if (sp.style & 2) nl->SetFontStyle(DWRITE_FONT_STYLE_ITALIC, tr);
+            if (sp.style & 4) nl->SetStrikethrough(TRUE, tr);
+            if (sp.style & 8) nl->SetFontFamilyName(monoFamily_.c_str(), tr);
+        }
+        if (strikeAll) nl->SetStrikethrough(TRUE, {0, (UINT32)src.size()});
+        l = nl.Get();
+        richLayouts_.emplace(std::move(key), std::move(nl));
+    }
+    DWRITE_TEXT_METRICS m{};
+    l->GetMetrics(&m);
+    if (!measureOnly && !s.empty()) dc_->DrawTextLayout({r.x, std::round(r.y * scale()) / scale()}, l, brush(c), D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT);
+    return m.height;
+}
+
+int Gfx::hitTestWrapped(std::wstring_view s, Font f, float width, float x, float y) {
+    if (s.empty()) return 0;
+    IDWriteTextLayout* l = wrapLayout(s, f, width);
+    if (!l) return 0;
+    BOOL trailing = FALSE, inside = FALSE;
+    DWRITE_HIT_TEST_METRICS hm{};
+    l->HitTestPoint(x, y, &trailing, &inside, &hm);
+    int idx = (int)hm.textPosition + (trailing ? (int)hm.length : 0);
+    return std::clamp(idx, 0, (int)s.size());
+}
+
+void Gfx::caretWrapped(std::wstring_view s, Font f, float width, int index, float& x, float& y, float& h) {
+    x = 0; y = 0; h = kFonts[(int)f].size * 1.42f;
+    IDWriteTextLayout* l = wrapLayout(s, f, width);
+    if (!l) return;
+    DWRITE_HIT_TEST_METRICS hm{};
+    bool trailing = false;
+    UINT32 pos = (UINT32)std::clamp(index, 0, (int)s.size());
+    // at a line break, put the caret on the next line
+    if (pos > 0 && pos == s.size() && s[pos - 1] != L'\n') { pos -= 1; trailing = true; }
+    l->HitTestTextPosition(pos, trailing, &x, &y, &hm);
+    h = hm.height > 0 ? hm.height : h;
+}
+
+std::vector<Rect> Gfx::rangeRectsWrapped(std::wstring_view s, Font f, float width, int a, int b) {
+    std::vector<Rect> out;
+    if (a >= b || s.empty()) return out;
+    IDWriteTextLayout* l = wrapLayout(s, f, width);
+    if (!l) return out;
+    UINT32 count = 0;
+    l->HitTestTextRange((UINT32)a, (UINT32)(b - a), 0, 0, nullptr, 0, &count);
+    if (!count) return out;
+    std::vector<DWRITE_HIT_TEST_METRICS> hm(count);
+    l->HitTestTextRange((UINT32)a, (UINT32)(b - a), 0, 0, hm.data(), count, &count);
+    for (UINT32 i = 0; i < count; ++i) out.push_back({hm[i].left, hm[i].top, std::max(hm[i].width, 4.0f), hm[i].height});
+    return out;
+}
+
+int Gfx::lineStartWrapped(std::wstring_view s, Font f, float width, int index, int deltaLines, float keepX) {
+    float x, y, h;
+    caretWrapped(s, f, width, index, x, y, h);
+    float ty = y + h * 0.5f + deltaLines * h;
+    if (ty < 0) return 0;
+    IDWriteTextLayout* l = wrapLayout(s, f, width);
+    if (!l) return index;
+    DWRITE_TEXT_METRICS m{};
+    l->GetMetrics(&m);
+    if (ty > m.height) return (int)s.size();
+    return hitTestWrapped(s, f, width, keepX, ty);
 }
 
 // ---------------------------------------------------------------- state

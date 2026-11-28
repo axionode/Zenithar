@@ -679,4 +679,7 @@
     X(DemoNote2, L"Video ideas\n- vertical 9:16\n- before and after\n[ ] buy a light", L"Идеи для ролика\n- вертикально 9:16\n- до и после\n[ ] купить свет") \
     X(DemoPlan1, L"Find a second foreman", L"Найти второго прораба") \
     X(DemoPlan2, L"Portfolio website", L"Сайт с портфолио") \
-    X(DemoSynergy, L"Series of videos \"How we build\"", L"Серия роликов «Как мы строим»")
+    X(DemoSynergy, L"Series of videos \"How we build\"", L"Серия роликов «Как мы строим»") \
+    X(MaxChips, L"Tasks per day cell", L"Задач в ячейке дня") \
+    X(AutoLabel, L"Auto", L"Авто") \
+    X(KeepFilter, L"Remember the filter between starts", L"Запоминать фильтр между запусками")
