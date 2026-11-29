@@ -15,7 +15,7 @@ namespace {
 constexpr u8 kMagic[4] = {'Z', 'N', 'B', 'K'};
 constexpr uint16_t kFormat = 1;
 constexpr size_t kChunk = 1 << 20;
-constexpr const char* kAppVersion = "0.1.0";
+constexpr const char* kAppVersion = "0.2.0";
 
 enum RecType : uint16_t { RManifest = 1, RKey = 2, RWorkspace = 3, RWorkspaceWal = 4, RLocal = 5, REnd = 0xFFFF };
 
@@ -312,11 +312,12 @@ Bytes buildPlain(Vault& v, Store& st, BackupPreview* counts) {
     int tasks = count("SELECT COUNT(*) FROM task WHERE deleted_at IS NULL");
     int notes = count("SELECT COUNT(*) FROM note WHERE deleted_at IS NULL");
     int people = count("SELECT COUNT(*) FROM person");
-    if (counts) { counts->projects = projects; counts->tasks = tasks; counts->notes = notes; counts->people = people; }
+    int diary = count("SELECT COUNT(*) FROM diary_entry WHERE deleted_at IS NULL");
+    if (counts) { counts->projects = projects; counts->tasks = tasks; counts->notes = notes; counts->people = people; counts->diary = diary; }
     addRecord(w, RManifest, "manifest",
               kvBytes({{"format", std::to_string(kFormat)}, {"app", kAppVersion}, {"created", std::to_string(unixNow())},
                        {"projects", std::to_string(projects)}, {"tasks", std::to_string(tasks)},
-                       {"notes", std::to_string(notes)}, {"people", std::to_string(people)}}));
+                       {"notes", std::to_string(notes)}, {"people", std::to_string(people)}, {"diary", std::to_string(diary)}}));
     Bytes wrap, salt;
     crypto::KdfParams kdf;
     v.pinWrap(wrap, salt, kdf);
@@ -378,6 +379,7 @@ Result<BackupPreview> readBackupPreview(Vault&, const std::wstring& path, const 
             pv.tasks = (int)num(m, "tasks");
             pv.notes = (int)num(m, "notes");
             pv.people = (int)num(m, "people");
+            pv.diary = (int)num(m, "diary");   // 0 in backups made before the diary existed
         } else if (r.type == RKey) {
             KV m = parseKv(r.data);
             haveKey = unhex(str(m, "dek")).size() == crypto::kKeySize;
@@ -443,6 +445,7 @@ Status importBackup(Vault& v, Store& st, const std::wstring& path, const std::ws
     else DeleteFileW((p + L"-wal").c_str());
     Status is = v.installKey(k, wrap, salt, kdf, hadPin && !resetPin);
     if (!is) { wipe(k.data(), k.size()); return is; }
+    st.beforeMigrate = nullptr;   // a safety copy of the current data was written above
     Status os = st.open(p, k.data(), false);
     wipe(k.data(), k.size());
     return os;

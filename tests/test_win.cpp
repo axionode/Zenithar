@@ -8,6 +8,7 @@
 #include "runner.h"
 #include "services/backup.h"
 #include "services/vault.h"
+#include "storage/schema.h"
 
 using namespace zn;
 
@@ -122,6 +123,53 @@ TEST(backup_password_roundtrip) {
     CHECK(h != INVALID_HANDLE_VALUE);
     if (h != INVALID_HANDLE_VALUE) FindClose(h);
     CHECK(autoBackup(v, st).ok());
+    st.close();
+}
+
+TEST(vault_upgrade_keeps_data_and_copy) {
+    std::wstring dir = freshDir(L"zn-upgrade");
+    {
+        Vault v;
+        v.init(dir);
+        Store st;
+        CHECK(v.createWorkspace(st, L"Me").ok());
+        Project p;
+        p.name = L"Живые данные";
+        st.createProject(p);
+        st.close();
+        // turn the file back into a 0.1 workspace (schema v1)
+        Db db;
+        CHECK(db.open(v.workspacePath(), v.key().data(), false).ok());
+        db.exec("DROP TABLE diary_entry");
+        db.setUserVersion(1);
+        db.close();
+        v.forgetKey();
+    }
+    Vault v2;
+    v2.init(dir);
+    Store st;
+    CHECK(v2.openWorkspace(st, L"").ok());
+    CHECK(st.migratedFrom == 1 && st.migrationCopied);
+    CHECK(liveProjects(st) == 1 && st.projects[0].name == L"Живые данные");
+    WIN32_FIND_DATAW fd;
+    HANDLE h = FindFirstFileW((v2.backupsDir() + L"\\workspace-v1-before-upgrade-*.zndb").c_str(), &fd);
+    CHECK(h != INVALID_HANDLE_VALUE);
+    if (h != INVALID_HANDLE_VALUE) FindClose(h);
+    DiaryEntry d;
+    d.body = L"Запись после обновления";
+    CHECK(st.createDiary(d) > 0);
+    // the diary travels inside the backup
+    std::wstring path = dir + L"\\with-diary.znbackup";
+    CHECK(exportBackup(v2, st, path, BackupMode::Password, L"pw").ok());
+    auto pv = readBackupPreview(v2, path, L"pw");
+    CHECK(pv.ok() && pv.value.diary == 1);
+    DiaryEntry d2;
+    d2.body = L"Лишняя";
+    st.createDiary(d2);
+    CHECK(st.diary(DiaryQuery{}).size() == 2);
+    CHECK(importBackup(v2, st, path, L"pw", false).ok());
+    auto back = st.diary(DiaryQuery{});
+    CHECK(back.size() == 1 && back[0].body == L"Запись после обновления");
     st.close();
 }
 #endif

@@ -686,3 +686,55 @@ ShortcutExists|Created|Создан
 ShortcutStale|Points to an old location|Указывает на старое место
 ShortcutUpdate|Update|Обновить
 ShortcutStartHint|Zenithar appears in the Start menu app list. Pin it from there to get a tile.|Zenithar появится в списке приложений меню Пуск. Оттуда его можно закрепить плиткой.
+NavDiary|Diary|Дневник
+DiaryNew|New entry|Новая запись
+DiaryEntryTitle|Diary entry|Запись в дневнике
+DiaryTitlePh|Title, optional|Заголовок, необязательно
+DiaryBodyPh|What happened, what you think about, what matters today|Что произошло, о чём думаете, что сегодня важно
+DiaryEmptyTitle|The diary is empty|Дневник пока пуст
+DiaryEmptyHint|Pick a date and write what happened and what you think. Entries are not linked to projects or tasks and stay only in this workspace.|Выберите дату и запишите, что произошло и о чём думаете. Записи не связаны с проектами и задачами и хранятся только в этой рабочей области.
+DiaryNothing|No entries match the filter|Под фильтр не попало ни одной записи
+DiarySearchPh|Search the diary|Поиск по дневнику
+DiaryOnThisDay|On this day|В этот день
+DiaryAgo|ago|назад
+YearOne|year|год
+YearFew|years|года
+YearMany|years|лет
+DiaryStats|Statistics|Статистика
+DiaryEntries|Entries|Записей
+DiaryDaysWritten|Days with entries|Дней с записями
+DiaryStreak|Days in a row|Дней подряд
+DiaryWords|Words|Слов
+DiarySince|Since|Ведётся с
+DiaryFavorites|Favorites only|Только избранное
+DiaryFavorite|Favorite|В избранное
+DiaryMood|Mood|Настроение
+MoodNone|Not set|Не указано
+Mood1|Hard|Тяжело
+Mood2|So-so|Так себе
+Mood3|Even|Ровно
+Mood4|Good|Хорошо
+Mood5|Great|Отлично
+ThisYear|This year|Этот год
+CustomRange|Range|Период
+PeriodFrom|From|С
+PeriodTo|To|По
+DiaryUnsaved|There are unsaved changes|Есть несохранённые изменения
+DontSave|Don't save|Не сохранять
+KeepEditing|Keep editing|Продолжить
+DiaryEntryOne|entry|запись
+DiaryEntryFew|entries|записи
+DiaryEntryMany|entries|записей
+WordOne|word|слово
+WordFew|words|слова
+WordMany|words|слов
+DiaryOldestFirst|Oldest first|Сначала старые
+DiaryNewestFirst|Newest first|Сначала новые
+DiaryWriteToday|Write about today|Записать сегодняшний день
+DiaryAddForDay|Add an entry for this day|Добавить запись за этот день
+DiaryExportTitle|Diary|Дневник
+DiaryUpgraded|Workspace upgraded for the diary. A copy of the previous file is in Backups.|Рабочая область обновлена для дневника. Копия прежнего файла лежит в Backups.
+BackupDiaryCount|diary entries|записей дневника
+KeyDiaryNew|In the diary: new entry|В дневнике: новая запись
+KeyDiarySearch|In the diary: search|В дневнике: поиск
+DiaryUpgradedNoCopy|Workspace upgraded: the diary is ready. Your data was not changed.|Рабочая область обновлена, дневник готов. Ваши данные не изменились.

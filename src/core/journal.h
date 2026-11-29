@@ -34,6 +34,10 @@ struct ProjectLogData {
 };
 
 std::wstring renderProjectLog(const ProjectLogData& d);
+
+// Diary export (ADR-0021): entries grouped by date, oldest first as given.
+struct MdDiaryItem { Date date; std::wstring time, title, mood, body; bool favorite = false; };
+std::wstring renderDiary(const std::wstring& title, const std::wstring& subtitle, const std::vector<MdDiaryItem>& items);
 std::wstring renderNotes(const std::wstring& title, const std::wstring& subtitle, const std::vector<MdNoteItem>& notes);
 
 }  // namespace zn

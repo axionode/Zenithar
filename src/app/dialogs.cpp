@@ -822,6 +822,7 @@ struct ImportDialog : Dialog {
             y += 24;
             std::wstring counts = countOf(pv.projects, S::ProjectOne, S::ProjectFew, S::ProjectMany) + L" · " + countOf(pv.tasks, S::TaskOne, S::TaskFew, S::TaskMany) +
                                   L" · " + countOf(pv.notes, S::NoteOne, S::NoteFew, S::NoteMany) + L" · " + tr(S::PeopleLabel) + L" " + std::to_wstring(pv.people);
+            if (pv.diary) counts += L" · " + countOf(pv.diary, S::DiaryEntryOne, S::DiaryEntryFew, S::DiaryEntryMany);
             a.gfx.text(counts, {x, y, w, 20}, Font::Small, snow1);
             y += 34;
             if (pv.hasPin) {
@@ -1120,7 +1121,7 @@ struct RepeatDialog : Dialog {
 
 struct KeysDialog : Dialog {
     float width() const override { return 520; }
-    float height(App&) const override { return 560; }
+    float height(App&) const override { return 640; }
     void draw(App& a, Ctx&, const Rect& r) override {
         float y = frame(a, *this, r, tr(S::KeysTitle), Icon::Key);
         struct K { const wchar_t* k; S s; };
@@ -1128,6 +1129,7 @@ struct KeysDialog : Dialog {
             {L"Ctrl+N", S::KeyNewTask}, {L"Ctrl+Shift+N", S::KeyNewNote}, {L"Ctrl+K", S::KeySearch}, {L"Ctrl+Z", S::KeyUndo},
             {L"Ctrl+Y", S::KeyRedo}, {L"T", S::KeyToday}, {L"M / W / D", S::KeyViews}, {L"← → / PgUp PgDn", S::KeyPrevNext},
             {L"Alt+← / Esc", S::KeyBack}, {L"Ctrl+1…9", S::KeyViewsSaved}, {L"Ctrl+L", S::KeyLock}, {L"F1", S::KeyHelp},
+            {L"Ctrl+N", S::KeyDiaryNew}, {L"Ctrl+F", S::KeyDiarySearch},
         };
         float x = r.x + 24, w = r.w - 48;
         for (auto& k : keys) {

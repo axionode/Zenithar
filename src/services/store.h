@@ -54,6 +54,19 @@ struct ActivityQuery {
     bool desc = true;
 };
 
+struct DiaryQuery {
+    Date from, to;                 // inclusive, unset = open
+    std::wstring text;             // case-insensitive, title and body
+    bool favoritesOnly = false;
+    int mood = -1;                 // -1 any
+    bool newestFirst = true;
+};
+
+struct DiaryStats {
+    int entries = 0, days = 0, words = 0, streak = 0;
+    Date first, last;
+};
+
 struct SearchHit {
     std::string kind;              // task, note, project, plan, person, connection
     i64 ref = 0;
@@ -200,6 +213,16 @@ public:
     void moveTag(i64 id, double sort);
     i64 findOrCreateTag(const std::wstring& name);
 
+    // personal diary (ADR-0021)
+    std::vector<DiaryEntry> diary(const DiaryQuery& q);
+    bool getDiary(i64 id, DiaryEntry& e);
+    i64 createDiary(DiaryEntry e);
+    void saveDiary(const DiaryEntry& before, const DiaryEntry& after);
+    void deleteDiary(i64 id);
+    void restoreDiary(i64 id);
+    std::vector<int> diaryDays(Date from, Date to);   // date keys with at least one entry
+    DiaryStats diaryStats(Date today);
+
     // saved views
     std::vector<SavedView> views(int scope);
     i64 saveView(SavedView v);
@@ -226,6 +249,9 @@ public:
     void clearUndo() { undo_.clear(); redo_.clear(); }
 
     i64 actor = 0;  // who performs actions in the journal (owner by default)
+    std::function<bool(int fromVersion)> beforeMigrate;   // called before a schema upgrade, e.g. to copy the file
+    int migratedFrom = 0;              // schema version found before the last upgrade, 0 if none
+    bool migrationCopied = false;      // beforeMigrate reported a successful copy
 
 private:
     struct UndoEntry { std::function<void()> undo, redo; };

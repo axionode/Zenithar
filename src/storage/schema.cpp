@@ -254,6 +254,22 @@ CREATE VIRTUAL TABLE search USING fts5(
 );
 )SQL";
 
+const char* kWorkspaceMigrateV2 = R"SQL(
+CREATE TABLE IF NOT EXISTS diary_entry (
+  id          INTEGER PRIMARY KEY,
+  uuid        BLOB    NOT NULL UNIQUE,
+  entry_date  TEXT    NOT NULL,
+  title       TEXT    NOT NULL DEFAULT '',
+  body        TEXT    NOT NULL DEFAULT '',
+  mood        INTEGER NOT NULL DEFAULT 0 CHECK (mood BETWEEN 0 AND 5),
+  favorite    INTEGER NOT NULL DEFAULT 0,
+  created_at  TEXT    NOT NULL,
+  updated_at  TEXT    NOT NULL,
+  deleted_at  TEXT
+);
+CREATE INDEX IF NOT EXISTS diary_by_date ON diary_entry(entry_date) WHERE deleted_at IS NULL;
+)SQL";
+
 const char* kLocalSchema = R"SQL(
 CREATE TABLE kv (key TEXT PRIMARY KEY, value BLOB NOT NULL) WITHOUT ROWID;
 )SQL";

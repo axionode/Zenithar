@@ -1,4 +1,4 @@
-# Схема базы данных (черновик версии 1)
+# Схема базы данных (версия 2)
 
 Источник правды для модели: ADR-0004. Хранение: ADR-0005. Журнал: ADR-0011.
 Соглашения: даты `YYYY-MM-DD` (TEXT), время `HH:MM` (TEXT), моменты UTC ISO-8601 с миллисекундами (TEXT), цвет = индекс северной палитры 0-15 (INTEGER, -1 = нет / по проекту), булевы INTEGER 0/1, порядок REAL. Мягкое удаление через `deleted_at`, физическое удаление (очистка корзины) каскадом.
@@ -286,6 +286,27 @@ CREATE VIRTUAL TABLE search USING fts5(
   tokenize = 'unicode61 remove_diacritics 2'
 );
 ```
+
+## Версия 2: личный дневник (ADR-0021)
+Добавляется миграцией поверх версии 1, таблицы версии 1 не меняются. Новая рабочая область создаётся сразу со схемой 2.
+```sql
+PRAGMA user_version = 2;
+
+CREATE TABLE IF NOT EXISTS diary_entry (
+  id          INTEGER PRIMARY KEY,
+  uuid        BLOB    NOT NULL UNIQUE,
+  entry_date  TEXT    NOT NULL,                 -- дата, к которой относится запись
+  title       TEXT    NOT NULL DEFAULT '',
+  body        TEXT    NOT NULL DEFAULT '',      -- Markdown-lite
+  mood        INTEGER NOT NULL DEFAULT 0 CHECK (mood BETWEEN 0 AND 5),   -- 0 не указано, 1 тяжело ... 5 отлично
+  favorite    INTEGER NOT NULL DEFAULT 0,
+  created_at  TEXT    NOT NULL,                 -- момент написания (UTC)
+  updated_at  TEXT    NOT NULL,
+  deleted_at  TEXT
+);
+CREATE INDEX IF NOT EXISTS diary_by_date ON diary_entry(entry_date) WHERE deleted_at IS NULL;
+```
+Связей с другими таблицами нет, строк в `activity` и `search` дневник не создаёт.
 
 ## local.db (незашифрованная, на конкретном компьютере)
 ```sql

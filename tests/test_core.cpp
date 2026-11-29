@@ -289,3 +289,20 @@ TEST(journal_md) {
     CHECK(countOf(22, S::TaskOne, S::TaskFew, S::TaskMany) == L"22 задачи");
     CHECK(countOf(11, S::TaskOne, S::TaskFew, S::TaskMany) == L"11 задач");
 }
+
+TEST(core_render_diary) {
+    setLang(Lang::Ru);
+    std::vector<MdDiaryItem> items;
+    items.push_back({Date{2026, 11, 28}, L"09:15", L"Утро", L"Настроение: Хорошо", L"Текст\n- пункт\n\n", true});
+    items.push_back({Date{2026, 11, 28}, L"", L"", L"", L"Вечером", false});
+    items.push_back({Date{2026, 11, 29}, L"", L"", L"", L"Новый день", false});
+    std::wstring md = renderDiary(L"Дневник", L"подзаголовок", items);
+    CHECK(md.find(L"# Дневник\n\nподзаголовок") == 0);
+    CHECK(md.find(L"## 28.11.2026, суббота") != std::wstring::npos);
+    CHECK(md.find(L"### 09:15 · Утро ★") != std::wstring::npos);
+    CHECK(md.find(L"_Настроение: Хорошо_") != std::wstring::npos);
+    CHECK(md.find(L"- пункт\n\nВечером") != std::wstring::npos);   // trailing blank lines trimmed, same date not repeated
+    size_t first = md.find(L"## 28.11.2026"), second = md.find(L"## 28.11.2026", first + 1);
+    CHECK(second == std::wstring::npos);
+    CHECK(md.find(L"## 29.11.2026, воскресенье") != std::wstring::npos);
+}

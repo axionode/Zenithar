@@ -33,9 +33,24 @@ Status Store::open(const std::wstring& path, const u8* key, bool create) {
     if (v > kSchemaVersion) { db_.close(); return Status::fail(Ec::TooNew); }
     if (v == 0) {
         Tx tx(db_);
-        if (!db_.exec(kWorkspaceSchemaV1)) { db_.close(); return Status::fail(Ec::Corrupt, "schema"); }
+        if (!db_.exec(kWorkspaceSchemaV1) || !db_.exec(kWorkspaceMigrateV2)) { db_.close(); return Status::fail(Ec::Corrupt, "schema"); }
         db_.setUserVersion(kSchemaVersion);
         tx.commit();
+    } else if (v < kSchemaVersion) {
+        // Upgrade an existing workspace. Migrations only add tables; the owner keeps a copy of the file first (ADR-0021).
+        // The copy is best effort: the migration itself is additive and runs in one transaction.
+        migrationCopied = false;
+        if (beforeMigrate) {
+            db_.exec("PRAGMA wal_checkpoint(TRUNCATE)");
+            migrationCopied = beforeMigrate(v);
+        }
+        Tx tx(db_);
+        bool ok = true;
+        if (v < 2) ok = db_.exec(kWorkspaceMigrateV2);
+        if (!ok) { db_.close(); return Status::fail(Ec::Corrupt, "migrate"); }
+        db_.setUserVersion(kSchemaVersion);
+        tx.commit();
+        migratedFrom = v;
     }
     {
         Stmt s = db_.prep("PRAGMA quick_check");
@@ -571,12 +586,20 @@ std::vector<TrashItem> Store::trash() {
         "UNION ALL SELECT 2, id, title, deleted_at FROM plan_item WHERE deleted_at IS NOT NULL "
         "UNION ALL SELECT 3, id, CASE WHEN title<>'' THEN title ELSE substr(body,1,80) END, deleted_at FROM note WHERE deleted_at IS NOT NULL "
         "UNION ALL SELECT 4, id, name, deleted_at FROM connection WHERE deleted_at IS NOT NULL "
+        "UNION ALL SELECT 7, id, CASE WHEN title<>'' THEN title ELSE substr(body,1,80) END, deleted_at FROM diary_entry WHERE deleted_at IS NOT NULL "
         "ORDER BY 4 DESC");
     while (s.step()) out.push_back({(Entity)s.i(0), s.i(1), firstLine(s.text(2), 80), s.utf8(3)});
     return out;
 }
 
 void Store::deleteForever(Entity e, i64 id) {
+    if (e == Entity::Diary) {
+        // the diary has no search rows and no links
+        Stmt d = db_.prep("DELETE FROM diary_entry WHERE id=?");
+        d.bind(1, id).run();
+        changed();
+        return;
+    }
     const char* table = e == Entity::Task ? "task" : e == Entity::Project ? "project" : e == Entity::Plan ? "plan_item"
                       : e == Entity::Note ? "note" : e == Entity::Connection ? "connection" : nullptr;
     if (!table) return;

@@ -2,6 +2,7 @@
 #ifdef _WIN32
 #include <windows.h>
 #endif
+#include <algorithm>
 #include <cstdio>
 #include <string>
 
@@ -9,6 +10,7 @@
 #include "core/text.h"
 #include "runner.h"
 #include "services/store.h"
+#include "storage/schema.h"
 
 using namespace zn;
 
@@ -318,4 +320,124 @@ TEST(store_restore_plan_link_member_role) {
     auto m = st.members(pa);
     CHECK(m.size() == 1 && m[0].second == L"Заказчик");
     st.close();
+}
+
+TEST(store_diary) {
+    setLang(Lang::Ru);
+    Store st;
+    std::wstring path = tempPath("zn_test_diary.zndb");
+    CHECK(st.open(path, kKey, true).ok());
+    st.seed(L"Me");
+    Date today = Date::today();
+    DiaryEntry a;
+    a.date = today;
+    a.title = L"Утро";
+    a.body = L"Пробежка и **кофе**. Думал о ПЛАНАХ на год";
+    a.mood = 4;
+    i64 ida = st.createDiary(a);
+    DiaryEntry b;
+    b.date = today.addDays(-1);
+    b.body = L"Вчерашний день, тяжёлый";
+    b.mood = 1;
+    b.favorite = true;
+    i64 idb = st.createDiary(b);
+    DiaryEntry c;
+    c.date = today.addDays(-3);
+    c.body = L"Давно";
+    st.createDiary(c);
+    CHECK(ida > 0 && idb > 0);
+    DiaryQuery q;
+    auto all = st.diary(q);
+    CHECK(all.size() == 3);
+    CHECK(all.front().id == ida);                           // newest first
+    q.newestFirst = false;
+    CHECK(st.diary(q).front().date == today.addDays(-3));
+    q = DiaryQuery{};
+    q.text = L"планах";                                     // Cyrillic, other case
+    CHECK(st.diary(q).size() == 1);
+    q = DiaryQuery{};
+    q.favoritesOnly = true;
+    CHECK(st.diary(q).size() == 1 && st.diary(q)[0].id == idb);
+    q = DiaryQuery{};
+    q.mood = 1;
+    CHECK(st.diary(q).size() == 1);
+    q = DiaryQuery{};
+    q.from = today.addDays(-1);
+    q.to = today;
+    CHECK(st.diary(q).size() == 2);
+    DiaryStats s = st.diaryStats(today);
+    CHECK(s.entries == 3 && s.days == 3 && s.streak == 2 && s.first == today.addDays(-3));
+    CHECK(s.words == 1 + 8 + 3 + 1);
+    CHECK(st.diaryDays(today.addDays(-7), today).size() == 3);
+    // edit, undo, delete to trash, restore, purge
+    DiaryEntry e;
+    CHECK(st.getDiary(ida, e));
+    DiaryEntry e2 = e;
+    e2.title = L"Утро понедельника";
+    st.saveDiary(e, e2);
+    CHECK(st.getDiary(ida, e) && e.title == L"Утро понедельника");
+    st.undo();
+    CHECK(st.getDiary(ida, e) && e.title == L"Утро");
+    st.deleteDiary(idb);
+    CHECK(st.diary(DiaryQuery{}).size() == 2);
+    bool inTrash = false;
+    for (auto& t : st.trash()) if (t.entity == Entity::Diary && t.id == idb) inTrash = true;
+    CHECK(inTrash);
+    st.restoreDiary(idb);
+    CHECK(st.diary(DiaryQuery{}).size() == 3);
+    st.deleteDiary(idb);
+    st.deleteForever(Entity::Diary, idb);
+    CHECK(!st.getDiary(idb, e));
+    // the diary stays out of the journal and the global search
+    ActivityQuery aq;
+    CHECK(st.activities(aq).empty() || std::none_of(st.activities(aq).begin(), st.activities(aq).end(),
+                                                    [](const Activity& x) { return x.entity == Entity::Diary; }));
+    CHECK(st.search(L"Пробежка", 10).empty());
+    st.close();
+}
+
+TEST(store_migrates_v1_without_touching_data) {
+    std::wstring path = tempPath("zn_test_migrate.zndb");
+    {
+        // a workspace as version 0.1 wrote it: schema v1 only
+        Db db;
+        CHECK(db.open(path, kKey, true).ok());
+        CHECK(db.exec(kWorkspaceSchemaV1));
+        db.setUserVersion(1);
+        db.close();
+    }
+    {
+        Store st;
+        CHECK(st.open(path, kKey, false).ok());
+        st.seed(L"Me");
+        Project p;
+        p.name = L"Старый проект";
+        st.createProject(p);
+        st.close();
+        // back to v1 so the next open has to migrate
+        Db db;
+        CHECK(db.open(path, kKey, false).ok());
+        db.exec("DROP TABLE diary_entry");
+        db.setUserVersion(1);
+        db.close();
+    }
+    Store st;
+    int called = 0;
+    st.beforeMigrate = [&](int from) { called = from; return true; };
+    CHECK(st.open(path, kKey, false).ok());
+    CHECK(called == 1 && st.migratedFrom == 1 && st.migrationCopied);
+    CHECK(st.db().userVersion() == kSchemaVersion);
+    CHECK(st.projects.size() == 1 && st.projects[0].name == L"Старый проект");
+    DiaryEntry d;
+    d.body = L"Первая запись";
+    CHECK(st.createDiary(d) > 0);
+    st.close();
+    // a second open does not migrate again
+    Store again;
+    called = 0;
+    again.beforeMigrate = [&](int from) { called = from; return true; };
+    CHECK(again.open(path, kKey, false).ok());
+    CHECK(called == 0 && again.migratedFrom == 0);
+    CHECK(again.diary(DiaryQuery{}).size() == 1);
+    again.close();
 }

@@ -205,4 +205,26 @@ std::wstring renderNotes(const std::wstring& title, const std::wstring& subtitle
     return o;
 }
 
+std::wstring renderDiary(const std::wstring& title, const std::wstring& subtitle, const std::vector<MdDiaryItem>& items) {
+    std::wstring o = L"# " + mdEscape(title) + L"\n\n";
+    if (!subtitle.empty()) o += subtitle + L"\n\n";
+    Date last;
+    for (auto& e : items) {
+        if (e.date != last) {
+            last = e.date;
+            o += L"## " + dateHeading(e.date) + L"\n\n";
+        }
+        std::wstring head;
+        if (!e.time.empty()) head = e.time;
+        if (!e.title.empty()) head += (head.empty() ? L"" : L" · ") + mdEscape(e.title);
+        if (e.favorite) head += L" ★";
+        if (!head.empty()) o += L"### " + head + L"\n\n";
+        if (!e.mood.empty()) o += L"_" + e.mood + L"_\n\n";
+        std::wstring body = e.body;
+        while (!body.empty() && (body.back() == L'\n' || body.back() == L' ')) body.pop_back();
+        if (!body.empty()) o += body + L"\n\n";
+    }
+    return o;
+}
+
 }  // namespace zn

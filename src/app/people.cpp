@@ -322,7 +322,7 @@ void drawTrashPage(App& a, const Rect& r) {
         bool o = c.mouseOver(row);
         if (o) g.fillRound(row, 8, night2);
         Icon ic = it.entity == Entity::Task ? Icon::Checklist : it.entity == Entity::Note ? Icon::Note : it.entity == Entity::Project ? Icon::Folder
-                : it.entity == Entity::Connection ? Icon::Link : Icon::Plan;
+                : it.entity == Entity::Connection ? Icon::Link : it.entity == Entity::Diary ? Icon::Book : Icon::Plan;
         g.icon(ic, {body.x + 6, y + 16, 16, 16}, snow3, 1.5f);
         g.text(it.title.empty() ? std::wstring(tr(S::Untitled)) : it.title, {body.x + 34, y + 4, body.w - 300, 22}, Font::Body, snow1);
         g.text(dateShort(localDateOfUtc(it.deletedAt)) + L" " + fromUtf8(localTimeOfUtc(it.deletedAt)), {body.x + 34, y + 26, 200, 18}, Font::Caption, snow3);
@@ -335,6 +335,7 @@ void drawTrashPage(App& a, const Rect& r) {
                 case Entity::Project: a.st.restoreProject(it.id); break;
                 case Entity::Plan: a.st.restorePlan(it.id); break;
                 case Entity::Connection: a.st.restoreConnection(it.id); break;
+                case Entity::Diary: a.st.restoreDiary(it.id); break;
                 default: break;
             }
             a.showToast(tr(S::RestoredMsg));

@@ -257,6 +257,15 @@ Status Vault::openWorkspace(Store& st, const std::wstring& pin) {
         std::copy(raw.begin(), raw.end(), k.begin());
         wipe(raw.data(), raw.size());
     }
+    // schema upgrades keep a copy of the encrypted file in Backups first (ADR-0021); same key, restorable by renaming
+    // read with shared access like the backup export does: SQLite keeps the file open for writing
+    st.beforeMigrate = [this](int from) {
+        std::wstring dst = backupsDir() + L"\\workspace-v" + std::to_wstring(from) + L"-before-upgrade-" + fromUtf8(Date::today().iso()) + L".zndb";
+        Bytes data;
+        bool ok = readFile(workspacePath(), data) && !data.empty() && writeFileAtomic(dst, data);
+        if (!data.empty()) wipe(data.data(), data.size());
+        return ok;
+    };
     Status os = st.open(workspacePath(), k.data(), false);
     if (!os) { wipe(k.data(), k.size()); return os; }
     key_ = k;

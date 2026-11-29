@@ -12,7 +12,7 @@ struct BackupPreview {
     BackupMode mode = BackupMode::Plain;
     i64 created = 0;
     std::string appVersion;
-    int projects = 0, tasks = 0, notes = 0, people = 0;
+    int projects = 0, tasks = 0, notes = 0, people = 0, diary = 0;
     bool hasPin = false;
 };
 

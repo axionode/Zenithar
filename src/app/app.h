@@ -37,7 +37,7 @@ struct Dialog {
     bool done = false;
 };
 
-enum class Page { Calendar = 0, Day, Task, Tasks, Notes, Projects, Project, Planning, Connection, People, Person, Journal, Settings, Trash };
+enum class Page { Calendar = 0, Day, Task, Tasks, Notes, Projects, Project, Planning, Connection, People, Person, Journal, Settings, Trash, Diary };
 struct Nav {
     Page page = Page::Calendar;
     i64 id = 0;
@@ -99,7 +99,7 @@ struct Prefs {
     int noteSort = 0;
     int noteGrid = 1;
     // side menu
-    int menuTasks = 1, menuNotes = 1, menuProjects = 1, menuPlanning = 1, menuPeople = 1, menuJournal = 1;
+    int menuTasks = 1, menuNotes = 1, menuProjects = 1, menuPlanning = 1, menuPeople = 1, menuJournal = 1, menuDiary = 1;
     int compactMenu = 0;
     // look
     int density = 1;
@@ -232,6 +232,7 @@ public:
     void exportNotesMd(const std::vector<Note>& notes, const std::wstring& title);
     void exportIcs();
     void quickAdd(Date d, i64 projectId);
+    void newDiaryEntry(Date d);
     void createDemo();
     void removeDemo();
 
@@ -289,6 +290,7 @@ void drawPersonPage(App& a, const Rect& r);
 void drawJournalPage(App& a, const Rect& r);
 void drawSettingsPage(App& a, const Rect& r);
 void drawTrashPage(App& a, const Rect& r);
+void drawDiaryPage(App& a, const Rect& r);
 void drawSearch(App& a);
 
 // ---------------------------------------------------------------- shared components (common.cpp)
@@ -358,6 +360,6 @@ std::unique_ptr<Dialog> makeTextDialog(const std::wstring& title, const std::wst
                                        std::function<void(App&, const std::wstring&)> onOk);
 std::unique_ptr<Dialog> makeKeysDialog();
 
-constexpr const char* kAppVersion = "0.1.0";
+constexpr const char* kAppVersion = "0.2.0";
 
 }  // namespace zn

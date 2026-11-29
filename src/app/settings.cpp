@@ -378,6 +378,7 @@ void secMenu(Ctl& s) {
     toggleRow(s, "set-m4", tr(S::NavPlanning), a.prefs.menuPlanning);
     toggleRow(s, "set-m5", tr(S::NavPeople), a.prefs.menuPeople);
     toggleRow(s, "set-m6", tr(S::NavJournal), a.prefs.menuJournal);
+    toggleRow(s, "set-m7", tr(S::NavDiary), a.prefs.menuDiary);
     s.y += 10;
     toggleRow(s, "set-mc2", tr(S::CompactMenu), a.prefs.compactMenu);
 }
@@ -511,7 +512,7 @@ struct KeyDef { const wchar_t* keys; S label; };
 const KeyDef kKeys[] = {
     {L"Ctrl+N", S::KeyNewTask}, {L"Ctrl+Shift+N", S::KeyNewNote}, {L"Ctrl+K", S::KeySearch}, {L"Ctrl+Z", S::KeyUndo},
     {L"Ctrl+Y", S::KeyRedo},    {L"T", S::KeyToday},            {L"M / W / D", S::KeyViews}, {L"← → / PgUp PgDn", S::KeyPrevNext},
-    {L"Alt+← / Esc", S::KeyBack}, {L"Ctrl+1…9", S::KeyViewsSaved}, {L"Ctrl+L", S::KeyLock}, {L"F1", S::KeyHelp},
+    {L"Alt+← / Esc", S::KeyBack}, {L"Ctrl+1…9", S::KeyViewsSaved}, {L"Ctrl+L", S::KeyLock}, {L"F1", S::KeyHelp}, {L"Ctrl+N", S::KeyDiaryNew}, {L"Ctrl+F", S::KeyDiarySearch},
 };
 
 void secKeys(Ctl& s) {

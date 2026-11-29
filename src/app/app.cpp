@@ -40,7 +40,7 @@ const PrefKey kPrefKeys[] = {
     {"notes.cell", &Prefs::noteCell}, {"notes.row", &Prefs::noteRow}, {"notes.default_color", &Prefs::noteDefaultColor},
     {"notes.footer", &Prefs::noteFooter}, {"notes.dates", &Prefs::noteDates}, {"notes.sort", &Prefs::noteSort}, {"notes.grid", &Prefs::noteGrid},
     {"menu.tasks", &Prefs::menuTasks}, {"menu.notes", &Prefs::menuNotes}, {"menu.projects", &Prefs::menuProjects},
-    {"menu.planning", &Prefs::menuPlanning}, {"menu.people", &Prefs::menuPeople}, {"menu.journal", &Prefs::menuJournal},
+    {"menu.planning", &Prefs::menuPlanning}, {"menu.people", &Prefs::menuPeople}, {"menu.journal", &Prefs::menuJournal}, {"menu.diary", &Prefs::menuDiary},
     {"menu.compact", &Prefs::compactMenu}, {"look.density", &Prefs::density}, {"look.scale", &Prefs::uiScale},
     {"look.accent", &Prefs::accent}, {"look.animations", &Prefs::animations}, {"security.autolock", &Prefs::autolockMin},
     {"security.hide_capture", &Prefs::hideCapture}, {"data.auto_backup", &Prefs::autoBackup},
@@ -180,6 +180,11 @@ void App::afterOpen() {
         if (d.set()) calAnchor = d;
     }
     st.touch();   // every page cache keyed by the revision reloads
+    if (st.migratedFrom) {
+        st.migratedFrom = 0;
+        bool copied = st.migrationCopied;
+        deferred = [this, copied] { showToast(tr(copied ? S::DiaryUpgraded : S::DiaryUpgradedNoCopy)); toast.until = ctx.time + 8; };
+    }
     if (unlockKeepsNav) {
         unlockKeepsNav = false;   // back to where the lock happened
     } else {
@@ -464,6 +469,7 @@ void App::drawPage(const Rect& r) {
         case Page::Journal: drawJournalPage(*this, r); break;
         case Page::Settings: drawSettingsPage(*this, r); break;
         case Page::Trash: drawTrashPage(*this, r); break;
+        case Page::Diary: drawDiaryPage(*this, r); break;
     }
 }
 
@@ -560,6 +566,7 @@ void App::drawSidebar(const Rect& r) {
         {Page::Planning, Icon::Plan, S::NavPlanning, &prefs.menuPlanning},
         {Page::People, Icon::Users, S::NavPeople, &prefs.menuPeople},
         {Page::Journal, Icon::History, S::NavJournal, &prefs.menuJournal},
+        {Page::Diary, Icon::Book, S::NavDiary, &prefs.menuDiary},
     };
     auto activeFor = [&](Page p) {
         Page cur = nav.page;
@@ -614,6 +621,7 @@ void App::handleShortcuts() {
     bool ctrl = ctx.in.ctrl, shift = ctx.in.shift, alt = ctx.in.alt;
     if (ctrl && ctx.consumeKey('K')) { searchOpen = true; searchText.clear(); ctx.requestFocus(makeId("search-field")); return; }
     if (ctrl && shift && ctx.consumeKey('N')) { newNote(nav.page == Page::Task ? nav.id : 0, nav.page == Page::Project ? nav.id : 0, nav.page == Page::Day ? nav.date : Date{}); return; }
+    if (ctrl && nav.page == Page::Diary && ctx.consumeKey('N')) { newDiaryEntry(today); return; }
     if (ctrl && ctx.consumeKey('N')) {
         Date d = nav.page == Page::Day ? nav.date : (selectedDay.set() ? selectedDay : today);
         quickAdd(d, nav.page == Page::Project ? nav.id : 0);

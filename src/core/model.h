@@ -30,7 +30,7 @@ enum class PlanStatus : int { Idea = 0, Planned, InWork, Done, Dropped };
 enum class Horizon : int { None = 0, Month, Quarter, Year, Someday };
 
 // Journal (ADR-0011)
-enum class Entity : int { Task = 0, Project, Plan, Note, Connection, Person, Settings };
+enum class Entity : int { Task = 0, Project, Plan, Note, Connection, Person, Settings, Diary };
 enum class Action : int {
     Created = 0, Updated, Status, Rescheduled, Assigned, Unassigned, CheckAdded, CheckDone, NoteAdded, Approved,
     Returned, Completed, Reopened, Deleted, Restored, MemberAdded, MemberRemoved, Linked, Unlinked, Archived,
@@ -216,6 +216,18 @@ struct Recurrence {
     std::vector<TaskPerson> people;
     std::vector<i64> tags;
     std::vector<std::wstring> checklist;
+};
+
+// Personal diary of the owner (ADR-0021): not linked to anything, not written to the journal.
+struct DiaryEntry {
+    i64 id = 0;
+    std::string uuid;
+    Date date;
+    std::wstring title, body;
+    int mood = 0;            // 0 none, 1 hard ... 5 great
+    bool favorite = false;
+    std::string createdAt, updatedAt;
+    bool deleted = false;
 };
 
 struct SavedView {

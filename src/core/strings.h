@@ -687,4 +687,56 @@
     X(ShortcutExists, L"Created", L"Создан") \
     X(ShortcutStale, L"Points to an old location", L"Указывает на старое место") \
     X(ShortcutUpdate, L"Update", L"Обновить") \
-    X(ShortcutStartHint, L"Zenithar appears in the Start menu app list. Pin it from there to get a tile.", L"Zenithar появится в списке приложений меню Пуск. Оттуда его можно закрепить плиткой.")
+    X(ShortcutStartHint, L"Zenithar appears in the Start menu app list. Pin it from there to get a tile.", L"Zenithar появится в списке приложений меню Пуск. Оттуда его можно закрепить плиткой.") \
+    X(NavDiary, L"Diary", L"Дневник") \
+    X(DiaryNew, L"New entry", L"Новая запись") \
+    X(DiaryEntryTitle, L"Diary entry", L"Запись в дневнике") \
+    X(DiaryTitlePh, L"Title, optional", L"Заголовок, необязательно") \
+    X(DiaryBodyPh, L"What happened, what you think about, what matters today", L"Что произошло, о чём думаете, что сегодня важно") \
+    X(DiaryEmptyTitle, L"The diary is empty", L"Дневник пока пуст") \
+    X(DiaryEmptyHint, L"Pick a date and write what happened and what you think. Entries are not linked to projects or tasks and stay only in this workspace.", L"Выберите дату и запишите, что произошло и о чём думаете. Записи не связаны с проектами и задачами и хранятся только в этой рабочей области.") \
+    X(DiaryNothing, L"No entries match the filter", L"Под фильтр не попало ни одной записи") \
+    X(DiarySearchPh, L"Search the diary", L"Поиск по дневнику") \
+    X(DiaryOnThisDay, L"On this day", L"В этот день") \
+    X(DiaryAgo, L"ago", L"назад") \
+    X(YearOne, L"year", L"год") \
+    X(YearFew, L"years", L"года") \
+    X(YearMany, L"years", L"лет") \
+    X(DiaryStats, L"Statistics", L"Статистика") \
+    X(DiaryEntries, L"Entries", L"Записей") \
+    X(DiaryDaysWritten, L"Days with entries", L"Дней с записями") \
+    X(DiaryStreak, L"Days in a row", L"Дней подряд") \
+    X(DiaryWords, L"Words", L"Слов") \
+    X(DiarySince, L"Since", L"Ведётся с") \
+    X(DiaryFavorites, L"Favorites only", L"Только избранное") \
+    X(DiaryFavorite, L"Favorite", L"В избранное") \
+    X(DiaryMood, L"Mood", L"Настроение") \
+    X(MoodNone, L"Not set", L"Не указано") \
+    X(Mood1, L"Hard", L"Тяжело") \
+    X(Mood2, L"So-so", L"Так себе") \
+    X(Mood3, L"Even", L"Ровно") \
+    X(Mood4, L"Good", L"Хорошо") \
+    X(Mood5, L"Great", L"Отлично") \
+    X(ThisYear, L"This year", L"Этот год") \
+    X(CustomRange, L"Range", L"Период") \
+    X(PeriodFrom, L"From", L"С") \
+    X(PeriodTo, L"To", L"По") \
+    X(DiaryUnsaved, L"There are unsaved changes", L"Есть несохранённые изменения") \
+    X(DontSave, L"Don't save", L"Не сохранять") \
+    X(KeepEditing, L"Keep editing", L"Продолжить") \
+    X(DiaryEntryOne, L"entry", L"запись") \
+    X(DiaryEntryFew, L"entries", L"записи") \
+    X(DiaryEntryMany, L"entries", L"записей") \
+    X(WordOne, L"word", L"слово") \
+    X(WordFew, L"words", L"слова") \
+    X(WordMany, L"words", L"слов") \
+    X(DiaryOldestFirst, L"Oldest first", L"Сначала старые") \
+    X(DiaryNewestFirst, L"Newest first", L"Сначала новые") \
+    X(DiaryWriteToday, L"Write about today", L"Записать сегодняшний день") \
+    X(DiaryAddForDay, L"Add an entry for this day", L"Добавить запись за этот день") \
+    X(DiaryExportTitle, L"Diary", L"Дневник") \
+    X(DiaryUpgraded, L"Workspace upgraded for the diary. A copy of the previous file is in Backups.", L"Рабочая область обновлена для дневника. Копия прежнего файла лежит в Backups.") \
+    X(BackupDiaryCount, L"diary entries", L"записей дневника") \
+    X(KeyDiaryNew, L"In the diary: new entry", L"В дневнике: новая запись") \
+    X(KeyDiarySearch, L"In the diary: search", L"В дневнике: поиск") \
+    X(DiaryUpgradedNoCopy, L"Workspace upgraded: the diary is ready. Your data was not changed.", L"Рабочая область обновлена, дневник готов. Ваши данные не изменились.")
